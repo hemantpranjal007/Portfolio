@@ -40,9 +40,7 @@ body {
   filter: blur(50px);
 }
 /* gradient border-lit cards */
-section .rounded-2xl.bg-\[\#0B0B0B\] {
-  background-image: linear-gradient(to bottom, rgba(255,255,255,0.045), rgba(255,255,255,0) 60%);
-}
+.spot { background-image: linear-gradient(to bottom, rgba(255,255,255,0.045), rgba(255,255,255,0) 60%); }
 
 /* ---- Accent system: teal -> cyan -> blue ---- */
 :root {
@@ -89,7 +87,7 @@ main > section:first-child .lg\:col-span-7 > *:nth-child(2) { animation-delay: .
 main > section:first-child .lg\:col-span-7 > *:nth-child(3) { animation-delay: .25s; }
 main > section:first-child .lg\:col-span-7 > *:nth-child(4) { animation-delay: .35s; }
 main > section:first-child .lg\:col-span-7 > *:nth-child(5) { animation-delay: .45s; }
-main > section:first-child .lg\:col-5, main > section:first-child .lg\:col-span-5 { animation: rise 1s .3s cubic-bezier(.2,.7,.2,1) both; }
+main > section:first-child .lg\:col-span-5 { animation: rise 1s .3s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
 /* headline gradient shimmer */
