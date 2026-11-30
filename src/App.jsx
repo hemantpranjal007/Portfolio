@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   FileText, 
   ChevronRight, 
@@ -22,6 +22,50 @@ export default function App() {
   const [isSending, setIsSending] = useState(false);
   const [formError, setFormError] = useState('');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+
+
+  // Scroll-reveal, progress bar, and cursor spotlight on cards
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll('main > section');
+    targets.forEach((el, i) => { if (i > 0) el.classList.add('reveal'); });
+    let io;
+    if (!reduce && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('reveal-in'); io.unobserve(en.target); } });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      targets.forEach((el) => io.observe(el));
+    } else {
+      targets.forEach((el) => el.classList.add('reveal-in'));
+    }
+
+    const bar = document.getElementById('scroll-progress');
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const h = document.documentElement;
+        const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+        if (bar) bar.style.transform = `scaleX(${p})`;
+      });
+    };
+    const onMove = (e) => {
+      const card = e.target.closest && e.target.closest('.spot');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('pointermove', onMove, { passive: true });
+    onScroll();
+    return () => {
+      io && io.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('pointermove', onMove);
+    };
+  }, []);
 
   const email = "hemantpranjaldev@gmail.com";
   const linkedinUrl = "https://www.linkedin.com/in/hemantpranjal/";
@@ -172,18 +216,34 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#080B11] text-[#F8FAFC] selection:bg-[#8B7CFF]/30 selection:text-[#A594FD]">
+    <div className="min-h-screen bg-[#080808] text-[#FAFAFA] selection:bg-[#22D3EE]/30 selection:text-white">
+      <div id="scroll-progress" aria-hidden="true" className="fixed top-0 left-0 right-0 h-0.5 z-50 origin-left scale-x-0 bg-linear-to-r from-[#2DD4BF] via-[#22D3EE] to-[#60A5FA]" />
       
+      {/* Monochrome Hero Glow */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-225 overflow-hidden pointer-events-none z-0">
+        <div className="hero-glow absolute -top-48 left-1/2 w-275 h-155 -translate-x-1/2 rounded-full" />
+        <div className="hero-glow hero-glow-b absolute -top-56 left-[18%] w-170 h-140 rounded-full" />
+        <div className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-b from-transparent to-[#080808]" />
+      </div>
+
+      {/* Page-wide monochrome light washes */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-225 bottom-0 overflow-hidden pointer-events-none z-0">
+        <div className="page-wash absolute top-[0%] -left-60 w-200 h-200 rounded-full" />
+        <div className="page-wash absolute top-[28%] -right-60 w-200 h-200 rounded-full" />
+        <div className="page-wash absolute top-[56%] -left-60 w-200 h-200 rounded-full" />
+        <div className="page-wash absolute top-[82%] -right-60 w-200 h-200 rounded-full" />
+      </div>
+
       {/* Subtle Dot Grid Background */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#8B7CFF_1px,transparent_1px)] bg-size-[24px_24px] z-0" />
+      <div className="fixed inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#FAFAFA_1px,transparent_1px)] bg-size-[24px_24px] z-0" />
 
       {/* NAVBAR */}
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#080B11]/85 border-b border-[#1A2234]">
+      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#080808]/85 border-b border-[#1C1C1C]">
         <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
           
           {/* Logo / Identity */}
           <a href="#" className="flex items-center gap-3 group">
-            <span className="w-10 h-10 rounded-xl bg-[#0F1626] border border-[#1E293B] flex items-center justify-center font-mono font-bold text-xs text-[#8B7CFF] group-hover:border-[#8B7CFF]/50 transition-colors">
+            <span className="w-10 h-10 rounded-xl bg-[#111111] border border-[#262626] flex items-center justify-center font-mono font-bold text-xs text-[#FAFAFA] group-hover:border-[#22D3EE]/60 transition-colors">
               HP
             </span>
             <div className="flex flex-col">
@@ -191,12 +251,12 @@ export default function App() {
                 <span className="font-bold text-sm tracking-tight text-white">Hemant Pranjal</span>
                 <span className="w-2 h-2 rounded-full bg-[#10B981]" />
               </div>
-              <span className="text-[11px] font-mono text-[#64748B]">dev / builder</span>
+              <span className="text-[11px] font-mono text-[#737373]">dev / builder</span>
             </div>
           </a>
 
           {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-[#94A3B8]">
+          <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-[#A3A3A3]">
             <a href="#about" className="hover:text-white transition-colors">About</a>
             <a href="#projects" className="hover:text-white transition-colors">Projects</a>
             <a href="#skills" className="hover:text-white transition-colors">Skills</a>
@@ -210,14 +270,14 @@ export default function App() {
               href="/Hemant%20Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0F1626] border border-[#1E293B] text-xs font-semibold text-white hover:border-[#8B7CFF]/50 transition-all"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-[#22D3EE]/60 transition-all"
             >
-              <FileText className="w-3.5 h-3.5 text-[#8B7CFF]" />
+              <FileText className="w-3.5 h-3.5 text-[#22D3EE]" />
               <span>Resume</span>
             </a>
             <a 
               href="#contact"
-              className="px-4 py-2 rounded-lg bg-[#8B7CFF] text-[#080B11] text-xs font-bold hover:bg-[#9B8EFF] transition-all shadow-md shadow-[#8B7CFF]/15"
+              className="px-4 py-2 rounded-lg btn-accent text-xs font-bold transition-all "
             >
               Let's Talk
             </a>
@@ -236,7 +296,7 @@ export default function App() {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F1626] border border-[#1E293B] text-xs text-[#94A3B8]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#262626] text-xs text-[#A3A3A3]">
               <span className="w-2 h-2 rounded-full bg-[#10B981]" />
               <span className="text-[11px] font-medium">Open for Data Analytics & Frontend Development Opportunities</span>
             </div>
@@ -244,11 +304,11 @@ export default function App() {
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
               Building ideas into <br />
-              <span className="text-[#8B7CFF]">practical solutions.</span>
+              <span className="text-gradient-accent">practical solutions.</span>
             </h1>
 
             {/* Supporting Copy */}
-            <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-[#A3A3A3] leading-relaxed max-w-xl">
               I'm a Computer Science student at <strong className="text-white font-semibold">Sir MVIT Bangalore</strong> focused on full-stack web engineering, computer vision, and real-world AI applications.
             </p>
 
@@ -256,26 +316,26 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <a 
                 href="#projects" 
-                className="px-6 py-3 rounded-lg bg-[#8B7CFF] text-[#080B11] text-xs font-bold hover:bg-[#9B8EFF] transition-all flex items-center gap-2 shadow-lg shadow-[#8B7CFF]/15"
+                className="px-6 py-3 rounded-lg btn-accent text-xs font-bold transition-all flex items-center gap-2 "
               >
                 <span>View Projects</span>
                 <ChevronRight className="w-4 h-4" />
               </a>
               <a 
                 href="#contact" 
-                className="px-6 py-3 rounded-lg bg-[#0F1626] border border-[#1E293B] text-xs font-semibold text-white hover:border-[#8B7CFF]/50 transition-colors"
+                className="px-6 py-3 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-[#22D3EE]/60 transition-colors"
               >
                 Get in Touch
               </a>
             </div>
 
             {/* Social & Meta Line */}
-            <div className="flex flex-wrap items-center gap-6 pt-4 text-xs text-[#94A3B8]">
+            <div className="flex flex-wrap items-center gap-6 pt-4 text-xs text-[#A3A3A3]">
               <div className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#8B7CFF]" />
+                <MapPin className="w-3.5 h-3.5 text-[#FAFAFA]" />
                 <span>Bangalore, India</span>
               </div>
-              <span className="text-[#1E293B]">|</span>
+              <span className="text-[#262626]">|</span>
               <a 
                 href={linkedinUrl} 
                 target="_blank" 
@@ -309,17 +369,17 @@ export default function App() {
 
           {/* Right Column: Custom Terminal Widget */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#1E293B] bg-[#0A0E17]/95 backdrop-blur-md overflow-hidden shadow-2xl">
+            <div className="term-frame rounded-2xl p-px"><div className="rounded-2xl bg-linear-to-b from-[#161616] to-[#0A0A0A] backdrop-blur-md overflow-hidden shadow-2xl shadow-cyan-500/10">
               
               {/* Terminal Title Bar */}
-              <div className="flex items-center justify-between px-4 py-3 border-b border-[#1A2234] bg-[#080B11]/70">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-[#1C1C1C] bg-[#080808]/70">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
                 </div>
-                <span className="text-[11px] font-mono text-[#64748B]">hemant@mvit-workspace ~</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#0F1626] border border-[#1E293B] text-[#8B7CFF]">
+                <span className="text-[11px] font-mono text-[#737373]">hemant@mvit-workspace ~</span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#111111] border border-[#262626] text-[#FAFAFA]">
                   bash
                 </span>
               </div>
@@ -329,67 +389,67 @@ export default function App() {
                 
                 {/* Command 1: who am i */}
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#8B7CFF]">
-                    <span>$</span>
+                  <div className="flex items-center gap-2 text-[#FAFAFA]">
+                    <span className="text-[#5EEAD4]">$</span>
                     <span className="text-white">who am i</span>
                   </div>
-                  <div className="text-[#F8FAFC] pl-3 text-[11px]">
+                  <div className="text-[#FAFAFA] pl-3 text-[11px]">
                     Hemant Pranjal (CSE Sophomore @ Sir MVIT)
                   </div>
                 </div>
 
                 {/* Command 2: cat stack.json */}
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#8B7CFF]">
-                    <span>$</span>
+                  <div className="flex items-center gap-2 text-[#FAFAFA]">
+                    <span className="text-[#5EEAD4]">$</span>
                     <span className="text-white">cat stack.json</span>
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-1 pl-3 text-[11px]">
                     <div>
-                      <span className="text-[#64748B]">primary: </span>
-                      <span className="text-[#10B981]">"Python"</span>
+                      <span className="text-[#737373]">primary: </span>
+                      <span className="text-[#5EEAD4]">"Python"</span>
                     </div>
                     <div>
-                      <span className="text-[#64748B]">frontend: </span>
-                      <span className="text-[#38BDF8]">"React.js"</span>
+                      <span className="text-[#737373]">frontend: </span>
+                      <span className="text-[#67E8F9]">"React.js"</span>
                     </div>
                     <div>
-                      <span className="text-[#64748B]">tools: </span>
-                      <span className="text-[#C084FC]">"Power BI,Tableau"</span>
+                      <span className="text-[#737373]">tools: </span>
+                      <span className="text-[#FCD34D]">"Power BI,Tableau"</span>
                     </div>
                     <div>
-                      <span className="text-[#64748B]">backend: </span>
-                      <span className="text-[#FACC15]">"FastAPI"</span>
+                      <span className="text-[#737373]">backend: </span>
+                      <span className="text-[#FDBA74]">"FastAPI"</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Command 3: git status --short */}
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#8B7CFF]">
-                    <span>$</span>
+                  <div className="flex items-center gap-2 text-[#FAFAFA]">
+                    <span className="text-[#5EEAD4]">$</span>
                     <span className="text-white">git status --short</span>
                   </div>
-                  <div className="space-y-1 pl-3 text-[11px] border-l-2 border-[#1E293B]">
+                  <div className="space-y-1 pl-3 text-[11px] border-l-2 border-[#262626]">
                     <div className="flex items-center justify-between">
-                      <span className="text-[#94A3B8]">M AegisShield_AI (SAP_Hackfest)</span>
-                      <span className="text-[#10B981] font-bold text-[10px]">SELECTED</span>
+                      <span className="text-[#A3A3A3]">M AegisShield_AI (SAP_Hackfest)</span>
+                      <span className="text-[#4ADE80] font-bold text-[10px]">SELECTED</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[#94A3B8]">M FireGuard_YOLO11_CV</span>
+                      <span className="text-[#A3A3A3]">M FireGuard_YOLO11_CV</span>
                       <span className="text-[#38BDF8] font-bold text-[10px]">EVALUATED</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[#94A3B8]">M IITDelhi_Blueprint_6.0</span>
-                      <span className="text-[#C084FC] font-bold text-[10px]">TOP_8_BLR</span>
+                      <span className="text-[#A3A3A3]">M IITDelhi_Blueprint_6.0</span>
+                      <span className="text-[#FBBF24] font-bold text-[10px]">TOP_8_BLR</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Terminal Footer Status */}
-                <div className="pt-3 border-t border-[#1A2234] flex items-center justify-between text-[11px] text-[#64748B]">
-                  <div className="flex items-center gap-2 text-[#10B981]">
-                    <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+                <div className="pt-3 border-t border-[#1C1C1C] flex items-center justify-between text-[11px] text-[#737373]">
+                  <div className="flex items-center gap-2 text-[#86EFAC]">
+                    <span className="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_8px_#10B981]" />
                     <span>SysOps: Online & Deploy Ready</span>
                   </div>
                   <span>Bangalore, IN</span>
@@ -397,7 +457,7 @@ export default function App() {
 
               </div>
 
-            </div>
+            </div></div>
           </div>
 
         </section>
@@ -406,38 +466,38 @@ export default function App() {
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           
           {/* Card 1 */}
-          <div className="p-6 rounded-2xl bg-[#0A0E17] border border-[#1E293B] space-y-2 hover:border-[#8B7CFF]/40 transition-all">
-            <span className="text-3xl font-bold font-mono text-white block">8.13</span>
+          <div className="p-6 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-2 card-lift spot transition-all">
+            <span className="text-3xl font-bold font-mono text-gradient-accent block">8.13</span>
             <div>
               <h4 className="text-xs font-semibold text-white">Academic CGPA</h4>
-              <p className="text-[11px] text-[#64748B] mt-0.5">Sir MVIT Bengaluru</p>
+              <p className="text-[11px] text-[#737373] mt-0.5">Sir MVIT Bengaluru</p>
             </div>
           </div>
 
           {/* Card 2 */}
-          <div className="p-6 rounded-2xl bg-[#0A0E17] border border-[#1E293B] space-y-2 hover:border-[#8B7CFF]/40 transition-all">
-            <span className="text-3xl font-bold font-mono text-white block">3+</span>
+          <div className="p-6 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-2 card-lift spot transition-all">
+            <span className="text-3xl font-bold font-mono text-gradient-accent block">3+</span>
             <div>
               <h4 className="text-xs font-semibold text-white">Core Projects</h4>
-              <p className="text-[11px] text-[#64748B] mt-0.5">Production & Hackathon</p>
+              <p className="text-[11px] text-[#737373] mt-0.5">Production & Hackathon</p>
             </div>
           </div>
 
           {/* Card 3 */}
-          <div className="p-6 rounded-2xl bg-[#0A0E17] border border-[#1E293B] space-y-2 hover:border-[#8B7CFF]/40 transition-all">
-            <span className="text-3xl font-bold font-mono text-white block">Top 8</span>
+          <div className="p-6 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-2 card-lift spot transition-all">
+            <span className="text-3xl font-bold font-mono text-gradient-accent block">Top 8</span>
             <div>
               <h4 className="text-xs font-semibold text-white">Hackathon Recognition</h4>
-              <p className="text-[11px] text-[#64748B] mt-0.5">eDC IIT Delhi / SAP Finale</p>
+              <p className="text-[11px] text-[#737373] mt-0.5">eDC IIT Delhi / SAP Finale</p>
             </div>
           </div>
 
           {/* Card 4 */}
-          <div className="p-6 rounded-2xl bg-[#0A0E17] border border-[#1E293B] space-y-2 hover:border-[#8B7CFF]/40 transition-all">
-            <span className="text-3xl font-bold font-mono text-white block">1k+</span>
+          <div className="p-6 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-2 card-lift spot transition-all">
+            <span className="text-3xl font-bold font-mono text-gradient-accent block">1k+</span>
             <div>
               <h4 className="text-xs font-semibold text-white">Developer Network</h4>
-              <p className="text-[11px] text-[#64748B] mt-0.5">Industry & Tech peers</p>
+              <p className="text-[11px] text-[#737373] mt-0.5">Industry & Tech peers</p>
             </div>
           </div>
 
@@ -446,15 +506,15 @@ export default function App() {
         {/* ABOUT SECTION */}
         <section id="about" className="space-y-6 pt-4">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#8B7CFF]">01.</span>
+            <span className="font-mono text-xs font-bold text-gradient-accent">01.</span>
             <h2 className="text-xl font-bold tracking-tight text-white">About Me</h2>
-            <div className="h-px bg-[#1E293B] flex-1 max-w-xs" />
+            <div className="h-px bg-linear-to-r from-[#22D3EE]/40 to-transparent flex-1 max-w-xs" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-8 space-y-4 text-sm leading-relaxed text-[#94A3B8]">
+            <div className="lg:col-span-8 space-y-4 text-sm leading-relaxed text-[#A3A3A3]">
               <p>
-                I am a Computer Science and Engineering student at <strong className="text-white">Sir M. Visvesvaraya Institute of Technology (Sir MVIT), Bangalore</strong> with an <strong className="text-[#8B7CFF]">8.13 CGPA</strong>. I bridge the gap between design sensibility and functional technical execution.
+                I am a Computer Science and Engineering student at <strong className="text-white">Sir M. Visvesvaraya Institute of Technology (Sir MVIT), Bangalore</strong> with an <strong className="text-[#FAFAFA]">8.13 CGPA</strong>. I bridge the gap between design sensibility and functional technical execution.
               </p>
               <p>
                 My project journey includes designing enterprise interfaces with <strong className="text-white">React, SAP UI5, and Fiori principles</strong> for supply-chain recovery, fine-tuning <strong className="text-white">YOLO11 computer vision pipelines</strong> for real-time hazard identification, and delivering full-stack prototypes under competitive hackathon pressure.
@@ -464,23 +524,23 @@ export default function App() {
               </p>
             </div>
 
-            <div className="lg:col-span-4 p-5 rounded-2xl bg-[#0A0E17] border border-[#1E293B] space-y-4">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#8B7CFF] block">Quick Highlights</span>
-              <ul className="space-y-2.5 text-xs text-[#94A3B8]">
+            <div className="lg:col-span-4 p-5 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-4 spot">
+              <span className="text-xs font-mono uppercase tracking-wider text-gradient-accent block">Quick Highlights</span>
+              <ul className="space-y-2.5 text-xs text-[#A3A3A3]">
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B7CFF]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
                   <span>Technical Executive @ E-Cell SMVIT</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B7CFF]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
                   <span>Selected in SAP Hackfest Grand Finale 2026</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B7CFF]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
                   <span>Top 8 Bangalore Finalist @ IIT Delhi Blueprint 6.0</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8B7CFF]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
                   <span>YOLO11 Smoke & Fire Detection @ ElectroHack 4.0</span>
                 </li>
               </ul>
@@ -492,21 +552,21 @@ export default function App() {
         <section id="projects" className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs text-[#8B7CFF]">02.</span>
+              <span className="font-mono text-xs font-bold text-gradient-accent">02.</span>
               <h2 className="text-xl font-bold tracking-tight text-white">Featured Projects</h2>
-              <div className="h-px bg-[#1E293B] w-24" />
+              <div className="h-px bg-linear-to-r from-[#22D3EE]/40 to-transparent w-24" />
             </div>
 
             {/* Filter Tabs */}
-            <div className="inline-flex p-1 rounded-xl bg-[#0A0E17] border border-[#1E293B] text-xs">
+            <div className="inline-flex p-1 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs">
               {projectCategories.map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
                   className={`px-4 py-1.5 rounded-lg transition-all font-medium ${
                     activeTab === tab 
-                      ? 'bg-[#8B7CFF] text-[#080B11] font-bold shadow-md shadow-[#8B7CFF]/20' 
-                      : 'text-[#94A3B8] hover:text-white'
+                      ? 'btn-accent font-bold' 
+                      : 'text-[#A3A3A3] hover:text-white'
                   }`}
                 >
                   {tab}
@@ -520,7 +580,7 @@ export default function App() {
             {filteredProjects.map((project, index) => (
               <div 
                 key={project.id}
-                className={`group rounded-2xl bg-[#0A0E17] border border-[#1E293B] hover:border-[#8B7CFF]/50 transition-all flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#8B7CFF]/5 ${
+                className={`group rounded-2xl bg-[#0B0B0B] border border-[#262626] hover:border-[#22D3EE]/60 transition-all flex flex-col justify-between spot overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#FAFAFA]/5 ${
                   filteredProjects.length > 1 &&
                   filteredProjects.length % 2 === 1 &&
                   index === filteredProjects.length - 1
@@ -530,34 +590,34 @@ export default function App() {
               >
                 <div className="p-6 space-y-4">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="px-3 py-1 rounded-full font-mono text-[11px] font-medium text-[#8B7CFF] bg-[#8B7CFF]/10 border border-[#8B7CFF]/20">
+                    <span className="px-3 py-1 rounded-full font-mono text-[11px] font-medium text-[#99F6E4] bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
                       {project.category}
                     </span>
-                    <span className="text-[#64748B] font-mono text-[11px]">{project.badge}</span>
+                    <span className="text-[#737373] font-mono text-[11px]">{project.badge}</span>
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-[#8B7CFF] transition-colors">
+                    <h3 className="text-lg font-bold text-white group-hover:text-[#FAFAFA] transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-[#94A3B8] mt-2 leading-relaxed">
+                    <p className="text-xs text-[#A3A3A3] mt-2 leading-relaxed">
                       {project.shortDesc}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {project.tech.map((t, i) => (
-                      <span key={i} className="px-2.5 py-0.5 rounded-md bg-[#080B11] border border-[#1E293B] text-[11px] font-mono text-[#CBD5E1]">
+                      <span key={i} className="px-2.5 py-0.5 rounded-md bg-[#22D3EE]/5 border border-[#22D3EE]/20 text-[11px] font-mono text-[#A5F3FC]">
                         {t}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="px-6 py-3.5 bg-[#080B11]/80 border-t border-[#1E293B] flex items-center justify-between text-xs">
+                <div className="px-6 py-3.5 bg-[#080808]/80 border-t border-[#262626] flex items-center justify-between text-xs">
                   <button 
                     onClick={() => setSelectedProject(project)}
-                    className="font-medium text-[#8B7CFF] hover:underline flex items-center gap-1"
+                    className="font-medium text-[#FAFAFA] hover:underline flex items-center gap-1"
                   >
                     <span>View Case Study</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -568,9 +628,9 @@ export default function App() {
                       href={project.demoUrl} 
                       target="_blank" 
                       rel="noreferrer" 
-                      className="text-[#94A3B8] hover:text-white transition-colors flex items-center gap-1"
+                      className="text-[#A3A3A3] hover:text-white transition-colors flex items-center gap-1"
                     >
-                      <ExternalLink className="w-3.5 h-3.5 text-[#8B7CFF]" />
+                      <ExternalLink className="w-3.5 h-3.5 text-[#FAFAFA]" />
                       <span>Live Demo</span>
                     </a>
                   )}
@@ -583,23 +643,23 @@ export default function App() {
         {/* SKILLS SECTION */}
         <section id="skills" className="space-y-8">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#8B7CFF]">03.</span>
+            <span className="font-mono text-xs font-bold text-gradient-accent">03.</span>
             <h2 className="text-xl font-bold tracking-tight text-white">Technical Competencies</h2>
-            <div className="h-px bg-[#1E293B] flex-1 max-w-xs" />
+            <div className="h-px bg-linear-to-r from-[#22D3EE]/40 to-transparent flex-1 max-w-xs" />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {skillsData.map((group, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-[#0A0E17] border border-[#1E293B] space-y-4">
+              <div key={idx} className="p-6 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-4">
                 <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <Code2 className="w-4 h-4 text-[#8B7CFF]" />
+                  <Code2 className="w-4 h-4 text-[#FAFAFA]" />
                   <span>{group.category}</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {group.skills.map((s, i) => (
                     <span 
                       key={i} 
-                      className="px-3 py-1 rounded-lg bg-[#080B11] border border-[#1E293B] text-xs font-mono text-[#CBD5E1] hover:text-white hover:border-[#8B7CFF]/40 transition-colors"
+                      className="px-3 py-1 rounded-lg bg-[#080808] border border-[#262626] text-xs font-mono text-[#D4D4D4] hover:text-white hover:border-[#FAFAFA]/40 transition-colors"
                     >
                       {s}
                     </span>
@@ -613,22 +673,22 @@ export default function App() {
         {/* EXPERIENCE TIMELINE */}
         <section id="experience" className="space-y-8">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#8B7CFF]">04.</span>
+            <span className="font-mono text-xs font-bold text-gradient-accent">04.</span>
             <h2 className="text-xl font-bold tracking-tight text-white">Experience & Milestones</h2>
-            <div className="h-px bg-[#1E293B] flex-1 max-w-xs" />
+            <div className="h-px bg-linear-to-r from-[#22D3EE]/40 to-transparent flex-1 max-w-xs" />
           </div>
 
-          <div className="relative pl-6 space-y-8 border-l border-[#1E293B]">
+          <div className="relative pl-6 space-y-8 border-l border-[#262626]">
             {milestones.map((item, idx) => (
               <div key={idx} className="relative group">
-                <div className="absolute -left-8 top-1.5 w-2.5 h-2.5 rounded-full bg-[#8B7CFF] border-4 border-[#080B11] group-hover:scale-125 transition-transform" />
+                <div className="absolute -left-8 top-1.5 w-2.5 h-2.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#60A5FA] shadow-[0_0_10px_#22D3EE80] border-4 border-[#080808] group-hover:scale-125 transition-transform" />
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-x-3 text-xs">
                     <span className="font-bold text-sm text-white">{item.role}</span>
-                    <span className="text-[#8B7CFF] font-medium">@ {item.org}</span>
-                    <span className="font-mono text-[11px] text-[#64748B]">({item.date})</span>
+                    <span className="text-[#FAFAFA] font-medium">@ {item.org}</span>
+                    <span className="font-mono text-[11px] text-[#737373]">({item.date})</span>
                   </div>
-                  <p className="text-xs text-[#94A3B8] leading-relaxed max-w-2xl">
+                  <p className="text-xs text-[#A3A3A3] leading-relaxed max-w-2xl">
                     {item.desc}
                   </p>
                 </div>
@@ -640,9 +700,9 @@ export default function App() {
         {/* CONTACT SECTION */}
         <section id="contact" className="space-y-8">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#8B7CFF]">05.</span>
+            <span className="font-mono text-xs font-bold text-gradient-accent">05.</span>
             <h2 className="text-xl font-bold tracking-tight text-white">Get In Touch</h2>
-            <div className="h-px bg-[#1E293B] flex-1 max-w-xs" />
+            <div className="h-px bg-linear-to-r from-[#22D3EE]/40 to-transparent flex-1 max-w-xs" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -650,18 +710,18 @@ export default function App() {
               <h3 className="text-2xl font-bold text-white leading-snug">
                 Have an idea? Let's build something.
               </h3>
-              <p className="text-xs text-[#94A3B8] leading-relaxed">
+              <p className="text-xs text-[#A3A3A3] leading-relaxed">
                 Open for collaborative hackathons, full-stack engineering initiatives, and data analytics / software engineering internship opportunities.
               </p>
 
               <div className="space-y-3 pt-2">
-                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#0A0E17] border border-[#1E293B] text-xs">
-                  <Mail className="w-4 h-4 text-[#8B7CFF]" />
+                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs">
+                  <Mail className="w-4 h-4 text-[#FAFAFA]" />
                   <a
                     href="https://mail.google.com/mail/?view=cm&fs=1&to=hemantpranjaldev@gmail.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-white truncate flex-1 hover:text-[#8B7CFF] transition-colors"
+                    className="font-mono text-white truncate flex-1 hover:text-[#FAFAFA] transition-colors"
                   >
                     {email}
                   </a>
@@ -672,18 +732,18 @@ export default function App() {
                     href={linkedinUrl} 
                     target="_blank" 
                     rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0A0E17] border border-[#1E293B] text-xs font-medium text-white hover:border-[#8B7CFF]/50 transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-[#22D3EE]/60 transition-colors"
                   >
-                    <BriefcaseBusiness className="w-4 h-4 text-[#8B7CFF]" />
+                    <BriefcaseBusiness className="w-4 h-4 text-[#FAFAFA]" />
                     <span>LinkedIn</span>
                   </a>
                   <a 
                     href={githubUrl} 
                     target="_blank" 
                     rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0A0E17] border border-[#1E293B] text-xs font-medium text-white hover:border-[#8B7CFF]/50 transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-[#22D3EE]/60 transition-colors"
                   >
-                    <GitBranch className="w-4 h-4 text-[#8B7CFF]" />
+                    <GitBranch className="w-4 h-4 text-[#FAFAFA]" />
                     <span>GitHub</span>
                   </a>
                 </div>
@@ -692,45 +752,45 @@ export default function App() {
 
             {/* Contact Form */}
             <div className="lg:col-span-7">
-              <form onSubmit={handleFormSubmit} className="p-6 rounded-2xl bg-[#0A0E17] border border-[#1E293B] space-y-4">
+              <form onSubmit={handleFormSubmit} className="p-6 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-[#94A3B8]">Name</label>
+                    <label className="text-xs font-medium text-[#A3A3A3]">Name</label>
                     <input 
                       type="text" 
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B11] border border-[#1E293B] text-xs text-white focus:outline-none focus:border-[#8B7CFF] transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#080808] border border-[#262626] text-xs text-white focus:outline-none focus:border-[#FAFAFA] transition-colors"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-[#94A3B8]">Email</label>
+                    <label className="text-xs font-medium text-[#A3A3A3]">Email</label>
                     <input 
                       type="email" 
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B11] border border-[#1E293B] text-xs text-white focus:outline-none focus:border-[#8B7CFF] transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#080808] border border-[#262626] text-xs text-white focus:outline-none focus:border-[#FAFAFA] transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[#94A3B8]">Message</label>
+                  <label className="text-xs font-medium text-[#A3A3A3]">Message</label>
                   <textarea 
                     rows={4}
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B11] border border-[#1E293B] text-xs text-white focus:outline-none focus:border-[#8B7CFF] transition-colors resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#080808] border border-[#262626] text-xs text-white focus:outline-none focus:border-[#FAFAFA] transition-colors resize-none"
                   />
                 </div>
 
                 <button 
                   type="submit"
                   disabled={isSending}
-                  className="w-full py-2.5 rounded-lg bg-[#8B7CFF] text-[#080B11] text-xs font-bold hover:bg-[#9B8EFF] transition-all flex items-center justify-center gap-2"
+                  className="w-full py-2.5 rounded-lg btn-accent text-xs font-bold transition-all flex items-center justify-center gap-2"
                 >
                   {isSending ? (
                     <>
@@ -738,7 +798,7 @@ export default function App() {
                     </>
                   ) : (
                     <>
-                      <Send className="w-3.5 h-3.5 text-[#080B11]" />
+                      <Send className="w-3.5 h-3.5 text-[#080808]" />
                       <span>Send Message</span>
                     </>
                   )}
@@ -761,7 +821,7 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#1E293B] bg-[#080B11] py-8 text-xs text-[#94A3B8]">
+      <footer className="border-t border-[#262626] bg-[#080808] py-8 text-xs text-[#A3A3A3]">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-white">Hemant Pranjal</span>
@@ -783,34 +843,34 @@ export default function App() {
 
       {/* CASE STUDY MODAL */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080B11]/85 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="max-w-2xl w-full rounded-2xl bg-[#0A0E17] border border-[#1E293B] p-6 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080808]/85 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="max-w-2xl w-full rounded-2xl bg-[#0B0B0B] border border-[#262626] p-6 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
             <button 
               onClick={() => setSelectedProject(null)}
-              className="absolute top-4 right-4 p-1.5 rounded-full text-[#94A3B8] hover:text-white hover:bg-[#1E293B]/60"
+              className="absolute top-4 right-4 p-1.5 rounded-full text-[#A3A3A3] hover:text-white hover:bg-[#262626]/60"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="space-y-1">
-              <span className="font-mono text-xs text-[#8B7CFF]">{selectedProject.badge}</span>
+              <span className="font-mono text-xs text-[#FAFAFA]">{selectedProject.badge}</span>
               <h3 className="text-xl font-bold text-white">{selectedProject.title}</h3>
-              <p className="text-xs text-[#94A3B8] font-mono">Role: {selectedProject.role}</p>
+              <p className="text-xs text-[#A3A3A3] font-mono">Role: {selectedProject.role}</p>
             </div>
 
             <div className="space-y-2">
               <h4 className="text-xs font-semibold text-white uppercase tracking-wider font-mono">Overview</h4>
-              <p className="text-xs text-[#94A3B8] leading-relaxed">
+              <p className="text-xs text-[#A3A3A3] leading-relaxed">
                 {selectedProject.overview}
               </p>
             </div>
 
             <div className="space-y-2">
               <h4 className="text-xs font-semibold text-white uppercase tracking-wider font-mono">Key Contributions</h4>
-              <ul className="space-y-2 text-xs text-[#94A3B8]">
+              <ul className="space-y-2 text-xs text-[#A3A3A3]">
                 {selectedProject.contributions.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <ChevronRight className="w-3.5 h-3.5 text-[#8B7CFF] shrink-0 mt-0.5" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#FAFAFA] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -821,7 +881,7 @@ export default function App() {
               <h4 className="text-xs font-semibold text-white uppercase tracking-wider font-mono">Technologies</h4>
               <div className="flex flex-wrap gap-1.5">
                 {selectedProject.tech.map((t, i) => (
-                  <span key={i} className="px-2.5 py-1 rounded bg-[#080B11] border border-[#1E293B] text-[11px] font-mono text-white">
+                  <span key={i} className="px-2.5 py-1 rounded bg-[#22D3EE]/5 border border-[#22D3EE]/20 text-[11px] font-mono text-[#A5F3FC]">
                     {t}
                   </span>
                 ))}
@@ -829,12 +889,12 @@ export default function App() {
             </div>
 
             {selectedProject.demoUrl && (
-              <div className="pt-2 border-t border-[#1E293B]">
+              <div className="pt-2 border-t border-[#262626]">
                 <a 
                   href={selectedProject.demoUrl} 
                   target="_blank" 
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#8B7CFF] text-[#080B11] text-xs font-bold hover:bg-[#9B8EFF] transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg btn-accent text-xs font-bold transition-all"
                 >
                   <span>Open Live Application</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -847,30 +907,30 @@ export default function App() {
 
       {/* RESUME VIEWER MODAL */}
       {isResumeOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080B11]/85 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="max-w-3xl w-full rounded-2xl bg-[#0A0E17] border border-[#1E293B] p-6 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080808]/85 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="max-w-3xl w-full rounded-2xl bg-[#0B0B0B] border border-[#262626] p-6 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
             <button 
               onClick={() => setIsResumeOpen(false)}
-              className="absolute top-4 right-4 p-1.5 rounded-full text-[#94A3B8] hover:text-white hover:bg-[#1E293B]/60"
+              className="absolute top-4 right-4 p-1.5 rounded-full text-[#A3A3A3] hover:text-white hover:bg-[#262626]/60"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center justify-between border-b border-[#1E293B] pb-4">
+            <div className="flex items-center justify-between border-b border-[#262626] pb-4">
               <div>
                 <h3 className="text-xl font-bold text-white">Hemant Pranjal</h3>
-                <p className="text-xs text-[#94A3B8] font-mono">B.E. Computer Science & Engineering | Sir MVIT Bangalore (8.13 CGPA)</p>
+                <p className="text-xs text-[#A3A3A3] font-mono">B.E. Computer Science & Engineering | Sir MVIT Bangalore (8.13 CGPA)</p>
               </div>
               <a 
                 href="/Hemant_Pranjal_Resume.pdf" 
                 download
-                className="px-4 py-1.5 rounded-lg bg-[#8B7CFF] text-[#080B11] text-xs font-bold hover:bg-[#9B8EFF] transition-all"
+                className="px-4 py-1.5 rounded-lg btn-accent text-xs font-bold transition-all"
               >
                 Download PDF
               </a>
             </div>
 
-            <div className="space-y-4 text-xs text-[#94A3B8] leading-relaxed">
+            <div className="space-y-4 text-xs text-[#A3A3A3] leading-relaxed">
               <div>
                 <h4 className="font-bold text-white text-sm uppercase tracking-wide font-mono mb-2">Technical Profile</h4>
                 <p>Full-Stack Web Developer & AI/ML engineer focused on building production-ready web tools, real-time computer vision detection systems, and clean scalable interfaces.</p>

@@ -7,10 +7,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        darkBg: "#0B0D12",
-        darkCard: "#121722",
-        borderDark: "#252B38",
-        accent: "#8B7CFF",
+        darkBg: "#080808",
+        darkCard: "#111111",
+        borderDark: "#262626",
+        accent: "#FAFAFA",
       }
     },
   },
