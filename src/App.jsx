@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 
 import GlowCursor from './GlowCursor';
+import CursorDot from './CursorDot';
 
 const currentYear = new Date().getFullYear();
 
@@ -222,6 +223,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#080808] text-[#FAFAFA] selection:bg-[#C6FF4C]/30 selection:text-white">
       <GlowCursor />
+      <CursorDot />
       <div id="scroll-progress" aria-hidden="true" className="fixed top-0 left-0 right-0 h-0.5 z-50 origin-left scale-x-0 bg-[#C6FF4C]" />
       
       {/* Monochrome Hero Glow */}

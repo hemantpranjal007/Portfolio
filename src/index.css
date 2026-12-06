@@ -106,4 +106,30 @@ html { scroll-padding-top: 90px; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   main > section:first-child * , .term-frame, .text-gradient-accent { animation: none !important; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ---- Minimal ring/dot pointer (replaces native cursor on fine-pointer devices) ---- */
+@media (pointer: fine) {
+  html, body, a, button, input, textarea, select, label, [role="button"] {
+    cursor: none;
+  }
+}
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 70; pointer-events: none;
+  border-radius: 50%; opacity: 0; will-change: transform;
+}
+.cursor-dot {
+  width: 6px; height: 6px; background: var(--acc);
+  transition: opacity .25s;
+}
+.cursor-ring {
+  width: 28px; height: 28px; border: 1.5px solid rgba(198,255,76,0.55);
+  transition: width .22s, height .22s, border-color .22s, background-color .22s, opacity .25s;
+}
+.cursor-ring.cursor-ring-hover {
+  width: 46px; height: 46px; border-color: var(--acc); background: rgba(198,255,76,0.08);
+}
+.cursor-ring.cursor-ring-active {
+  width: 20px; height: 20px;
 }

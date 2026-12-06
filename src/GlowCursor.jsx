@@ -67,9 +67,9 @@ function GlowCursorInner() {
           if (n > 2) {
             // pass 1: soft wide bloom, pass 2: crisp core. Both taper toward the tail.
             const passes = [
-              { wMul: 5.5, aMul: 0.10, color: [34, 211, 238] },
-              { wMul: 2.2, aMul: 0.28, color: [60, 190, 250] },
-              { wMul: 1.0, aMul: 0.95, color: [165, 243, 252] },
+              { wMul: 5.5, aMul: 0.10, color: [198, 255, 76] },
+              { wMul: 2.2, aMul: 0.28, color: [170, 230, 60] },
+              { wMul: 1.0, aMul: 0.95, color: [227, 255, 174] },
             ];
             for (const ps of passes) {
               for (let i = 1; i < n; i++) {
@@ -97,15 +97,15 @@ function GlowCursorInner() {
             // glowing head
             const R = 26 + 10 * k;
             const g = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, R);
-            g.addColorStop(0, `rgba(190,248,255,${0.55 + 0.3 * k})`);
-            g.addColorStop(0.18, 'rgba(34,211,238,0.35)');
-            g.addColorStop(1, 'rgba(34,211,238,0)');
+            g.addColorStop(0, `rgba(240,255,210,${0.55 + 0.3 * k})`);
+            g.addColorStop(0.18, 'rgba(198,255,76,0.35)');
+            g.addColorStop(1, 'rgba(198,255,76,0)');
             ctx.fillStyle = g; ctx.beginPath(); ctx.arc(head.x, head.y, R, 0, Math.PI * 2); ctx.fill();
             // curved halo arc, trailing behind the direction of travel (only when moving)
             if (k > 0.05) {
               const ringR = 13 + 7 * k;
               for (let r = 0; r < 4; r++) {
-                ctx.strokeStyle = `rgba(150,225,255,${(0.34 - r * 0.07) * k})`;
+                ctx.strokeStyle = `rgba(210,255,140,${(0.34 - r * 0.07) * k})`;
                 ctx.lineWidth = 1.1 - r * 0.2;
                 ctx.beginPath();
                 ctx.arc(head.x - Math.cos(ang) * (4 + r * 1.6), head.y - Math.sin(ang) * (4 + r * 1.6),
