@@ -36,22 +36,31 @@ body {
 }
 
 .page-wash {
-  background: radial-gradient(circle at center, rgba(198,255,76,0.05) 0%, rgba(198,255,76,0.015) 40%, transparent 70%);
+  background: radial-gradient(circle at center, rgba(168,85,247,0.05) 0%, rgba(168,85,247,0.015) 40%, transparent 70%);
   filter: blur(50px);
 }
 /* gradient border-lit cards */
 .spot { background-image: linear-gradient(to bottom, rgba(255,255,255,0.045), rgba(255,255,255,0) 60%); }
 
-/* ---- Accent system: single flat cyan ---- */
+/* ---- Accent system: single pink->purple gradient, one source of truth ---- */
 :root {
-  --acc: #C6FF4C;
+  --acc: #A855F7;
+  --acc-grad: linear-gradient(100deg, #FF6EC7 0%, #A855F7 100%);
 }
 .text-gradient-accent {
   color: var(--acc);
 }
+/* Hero headline accent — same gradient as --acc-grad, used once on the first screen */
+.text-gradient-hero {
+  background-image: var(--acc-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
 .btn-accent {
-  background: var(--acc);
-  color: #0A0F02;
+  background: var(--acc-grad);
+  color: #1A0A1F;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
 }
 .btn-accent:hover {
@@ -59,12 +68,12 @@ body {
 }
 .card-lift { position: relative; }
 .card-lift:hover {
-  border-color: rgba(198,255,76,0.4) !important;
+  border-color: rgba(168,85,247,0.4) !important;
   box-shadow: 0 10px 28px -14px rgba(0,0,0,0.6);
   transform: translateY(-2px);
 }
-.hero-glow    { background: radial-gradient(ellipse at center, rgba(255,255,255,0.16) 0%, rgba(198,255,76,0.07) 40%, transparent 70%); }
-.hero-glow-b  { background: radial-gradient(ellipse at center, rgba(198,255,76,0.10) 0%, transparent 65%); }
+.hero-glow    { background: radial-gradient(ellipse at center, rgba(255,110,199,0.14) 0%, rgba(168,85,247,0.07) 45%, transparent 70%); }
+.hero-glow-b  { background: radial-gradient(ellipse at center, rgba(168,85,247,0.10) 0%, transparent 65%); }
 
 /* ---- Motion & polish ---- */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -83,14 +92,14 @@ main > section:first-child .lg\:col-span-5 { animation: rise 1s .3s cubic-bezier
 
 /* terminal frame: static flat border */
 .term-frame {
-  background: rgba(198,255,76,0.3);
+  background: var(--acc-grad);
 }
 
 /* cursor spotlight inside cards */
 .spot { position: relative; isolation: isolate; }
 .spot::before {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(198,255,76,.13), transparent 60%);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(168,85,247,.14), transparent 60%);
   opacity: 0; transition: opacity .3s;
 }
 .spot:hover::before { opacity: 1; }
@@ -101,7 +110,7 @@ main > section:first-child .lg\:col-span-5 { animation: rise 1s .3s cubic-bezier
 html { scroll-padding-top: 90px; }
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: #080808; }
-::-webkit-scrollbar-thumb { background: #C6FF4C55; border-radius: 8px; border: 2px solid #080808; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #FF6EC755, #A855F755); border-radius: 8px; border: 2px solid #080808; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -120,15 +129,15 @@ html { scroll-padding-top: 90px; }
   border-radius: 50%; opacity: 0; will-change: transform;
 }
 .cursor-dot {
-  width: 6px; height: 6px; background: var(--acc);
+  width: 6px; height: 6px; background: var(--acc-grad);
   transition: opacity .25s;
 }
 .cursor-ring {
-  width: 28px; height: 28px; border: 1.5px solid rgba(198,255,76,0.55);
+  width: 28px; height: 28px; border: 1.5px solid rgba(168,85,247,0.55);
   transition: width .22s, height .22s, border-color .22s, background-color .22s, opacity .25s;
 }
 .cursor-ring.cursor-ring-hover {
-  width: 46px; height: 46px; border-color: var(--acc); background: rgba(198,255,76,0.08);
+  width: 46px; height: 46px; border-color: var(--acc); background: linear-gradient(100deg, rgba(255,110,199,0.1), rgba(168,85,247,0.1));
 }
 .cursor-ring.cursor-ring-active {
   width: 20px; height: 20px;
