@@ -145,20 +145,22 @@ export default function App() {
       demoUrl: null
     },
     {
-      id: "superstore",
-      title: "Superstore Sales Analytics",
-      category: "Analytics",
-      badge: "HCL GUVI Certified",
-      shortDesc: "Interactive Tableau business intelligence dashboard mapping retail trends & profitability.",
-      overview: "Comprehensive analytical dashboard built using the Superstore Sales dataset to transform unstructured commercial transactions into executive-ready KPIs.",
-      role: "Data Analyst",
-      tech: ["Tableau", "Data Analytics", "Data Modeling", "Business Intelligence"],
+      id: "stockroom",
+      title: "Stockroom — Inventory, Billing & Sales Analytics",
+      category: "Full-Stack",
+      badge: "75+ Tests Passing",
+      shortDesc: "A full-stack, multi-tenant inventory and billing system for small shops and clubs.",
+      overview: "Stockroom lets a small shop manage its entire sales workflow \u2014 product catalog, point-of-sale billing, PDF invoicing, and revenue analytics \u2014 in one app. Each shop gets its own isolated, private workspace, with role-based access for admins and staff.",
+      role: "Full-Stack Developer",
+      tech: ["React", "Vite", "Node.js", "Express", "PostgreSQL", "JWT", "Docker"],
       contributions: [
-        "Designed drill-down views exploring profit margins across regions and segments.",
-        "Mapped discount vs profit correlations identifying loss-making product categories.",
-        "Built interactive visual parameters for comparative quarterly performance analysis."
+        "Built inventory management (CRUD, search, category filters, low-stock alerts) with a full audit ledger of every stock change.",
+        "Engineered concurrency-safe checkout: stock decrements use UPDATE ... WHERE stock >= ? inside a transaction, making overselling structurally impossible under concurrent requests.",
+        "Built race-free invoice numbering with a per-shop sequence row locked via SELECT ... FOR UPDATE, verified by an automated test firing concurrent checkouts; product locks are acquired in sorted order to prevent deadlocks across overlapping carts.",
+        "Implemented idempotent sales (client-generated idempotency key), tenant-scoped login disambiguation for username collisions across shops, and multi-tenancy with invite-code staff onboarding and server-enforced role-based access.",
+        "Wrote 75+ tests (Vitest, Supertest) covering auth, RBAC, checkout atomicity, idempotency, concurrency, and tenant isolation; deployed via Docker on Render with Neon serverless Postgres and GitHub Actions CI."
       ],
-      demoUrl: null
+      demoUrl: "https://stockroom-inventory-system.onrender.com/"
     },
     {
       id: "starpitch",
