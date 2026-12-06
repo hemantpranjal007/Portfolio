@@ -170,7 +170,7 @@ export default function App() {
   const skillsData = [
     {
       category: "Core Languages",
-      skills: ["Python (DSA)", "C Programming", "SQL"]
+      skills: ["Python", "C/C++", "SQL"]
     },
     {
       category: "Frontend Development",
@@ -178,11 +178,7 @@ export default function App() {
     },
     {
       category: "Backend & Systems",
-      skills: ["FastAPI", "Python Scripting", "Git & GitHub"]
-    },
-    {
-      category: "AI & Computer Vision",
-      skills: ["YOLO11 / YOLOv8", "PyTorch", "OpenCV", "Prompt Engineering"]
+      skills: ["Python Scripting", "Git & GitHub"]
     },
     {
       category: "Data & Enterprise",
@@ -224,9 +220,9 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#FAFAFA] selection:bg-[#22D3EE]/30 selection:text-white">
+    <div className="min-h-screen bg-[#080808] text-[#FAFAFA] selection:bg-[#C6FF4C]/30 selection:text-white">
       <GlowCursor />
-      <div id="scroll-progress" aria-hidden="true" className="fixed top-0 left-0 right-0 h-0.5 z-50 origin-left scale-x-0 bg-linear-to-r from-[#2DD4BF] via-[#22D3EE] to-[#60A5FA]" />
+      <div id="scroll-progress" aria-hidden="true" className="fixed top-0 left-0 right-0 h-0.5 z-50 origin-left scale-x-0 bg-[#C6FF4C]" />
       
       {/* Monochrome Hero Glow */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-225 overflow-hidden pointer-events-none z-0">
@@ -238,9 +234,7 @@ export default function App() {
       {/* Page-wide monochrome light washes */}
       <div aria-hidden="true" className="absolute inset-x-0 top-225 bottom-0 overflow-hidden pointer-events-none z-0">
         <div className="page-wash absolute top-[0%] -left-60 w-200 h-200 rounded-full" />
-        <div className="page-wash absolute top-[28%] -right-60 w-200 h-200 rounded-full" />
         <div className="page-wash absolute top-[56%] -left-60 w-200 h-200 rounded-full" />
-        <div className="page-wash absolute top-[82%] -right-60 w-200 h-200 rounded-full" />
       </div>
 
       {/* Subtle Dot Grid Background */}
@@ -252,15 +246,15 @@ export default function App() {
           
           {/* Logo / Identity */}
           <a href="#" className="flex items-center gap-3 group">
-            <span className="w-10 h-10 rounded-xl bg-[#111111] border border-[#262626] flex items-center justify-center font-mono font-bold text-xs text-[#FAFAFA] group-hover:border-[#22D3EE]/60 transition-colors">
+            <span className="w-10 h-10 rounded-xl bg-[#111111] border border-[#262626] flex items-center justify-center font-mono font-bold text-xs text-[#FAFAFA] group-hover:border-[#C6FF4C]/60 transition-colors">
               HP
             </span>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
                 <span className="font-bold text-sm tracking-tight text-white">Hemant Pranjal</span>
-                <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+                <span className="w-2 h-2 rounded-full bg-[#C6FF4C]" />
               </div>
-              <span className="text-[11px] font-mono text-[#737373]">dev / builder</span>
+              <span className="text-[11px] font-mono text-[#737373]">CSE Student · Full-Stack Developer</span>
             </div>
           </a>
 
@@ -279,16 +273,16 @@ export default function App() {
               href="/Hemant%20Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-[#22D3EE]/60 transition-all"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-[#C6FF4C]/60 transition-all"
             >
-              <FileText className="w-3.5 h-3.5 text-[#22D3EE]" />
+              <FileText className="w-3.5 h-3.5 text-[#C6FF4C]" />
               <span>Resume</span>
             </a>
             <a 
               href="#contact"
               className="px-4 py-2 rounded-lg btn-accent text-xs font-bold transition-all "
             >
-              Let's Talk
+              Contact
             </a>
           </div>
 
@@ -306,7 +300,7 @@ export default function App() {
             
             {/* Status Pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#262626] text-xs text-[#A3A3A3]">
-              <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+              <span className="w-2 h-2 rounded-full bg-[#C6FF4C]" />
               <span className="text-[11px] font-medium">Open for Data Analytics & Frontend Development Opportunities</span>
             </div>
 
@@ -332,7 +326,7 @@ export default function App() {
               </a>
               <a 
                 href="#contact" 
-                className="px-6 py-3 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-[#22D3EE]/60 transition-colors"
+                className="px-6 py-3 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-[#C6FF4C]/60 transition-colors"
               >
                 Get in Touch
               </a>
@@ -489,10 +483,10 @@ export default function App() {
 
           {/* Card 2 */}
           <div className="p-6 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-2 card-lift spot transition-all">
-            <span className="text-3xl font-bold font-mono text-gradient-accent block">3+</span>
+            <span className="text-3xl font-bold font-mono text-gradient-accent block">3</span>
             <div>
-              <h4 className="text-xs font-semibold text-white">Core Projects</h4>
-              <p className="text-[11px] text-[#737373] mt-0.5">Production & Hackathon</p>
+              <h4 className="text-xs font-semibold text-white">Shipped Projects</h4>
+              <p className="text-[11px] text-[#737373] mt-0.5">FireGuard AI, AegisShield AI, DICE</p>
             </div>
           </div>
 
@@ -507,10 +501,10 @@ export default function App() {
 
           {/* Card 4 */}
           <div className="p-6 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-2 card-lift spot transition-all">
-            <span className="text-3xl font-bold font-mono text-gradient-accent block">1k+</span>
+            <span className="text-3xl font-bold font-mono text-gradient-accent block">4</span>
             <div>
-              <h4 className="text-xs font-semibold text-white">Developer Network</h4>
-              <p className="text-[11px] text-[#737373] mt-0.5">Industry & Tech peers</p>
+              <h4 className="text-xs font-semibold text-white">Hackathons</h4>
+              <p className="text-[11px] text-[#737373] mt-0.5">National & campus-level, 2026</p>
             </div>
           </div>
 
@@ -521,16 +515,16 @@ export default function App() {
           <div className="flex items-center gap-3">
             <span className="font-mono text-xs font-bold text-gradient-accent">01.</span>
             <h2 className="text-xl font-bold tracking-tight text-white">About Me</h2>
-            <div className="h-px bg-linear-to-r from-[#22D3EE]/40 to-transparent flex-1 max-w-xs" />
+            <div className="h-px bg-linear-to-r from-[#C6FF4C]/40 to-transparent flex-1 max-w-xs" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-8 space-y-4 text-sm leading-relaxed text-[#A3A3A3]">
               <p>
-                I am a Computer Science and Engineering student at <strong className="text-white">Sir M. Visvesvaraya Institute of Technology (Sir MVIT), Bangalore</strong> with an <strong className="text-[#FAFAFA]">8.13 CGPA</strong>. I bridge the gap between design sensibility and functional technical execution.
+                I'm a 2nd-year Computer Science student at <strong className="text-white">Sir M. Visvesvaraya Institute of Technology (Sir MVIT), Bangalore</strong>, carrying an <strong className="text-[#FAFAFA]">8.13 CGPA</strong>. Most of what I know, I learned shipping working code under a hackathon clock rather than in a classroom.
               </p>
               <p>
-                My project journey includes designing enterprise interfaces with <strong className="text-white">React, SAP UI5, and Fiori principles</strong> for supply-chain recovery, fine-tuning <strong className="text-white">YOLO11 computer vision pipelines</strong> for real-time hazard identification, and delivering full-stack prototypes under competitive hackathon pressure.
+                That's meant fine-tuning <strong className="text-white">YOLO11 computer vision pipelines</strong> on a hand-labeled 190-frame dataset for real-time fire detection, building <strong className="text-white">SAP Fiori-style enterprise interfaces</strong> in React for a supply-chain tool, and architecting the <strong className="text-white">source-discovery and browser-automation engine</strong> for a voice-first AI research assistant.
               </p>
               <p>
                 As a Technical Executive at <strong className="text-white">E-CELL SMVIT</strong>, I actively build web applications, explore new libraries, and develop digital infrastructure for entrepreneurship initiatives.
@@ -541,23 +535,23 @@ export default function App() {
               <span className="text-xs font-mono uppercase tracking-wider text-gradient-accent block">Quick Highlights</span>
               <ul className="space-y-2.5 text-xs text-[#A3A3A3]">
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
+                  <span className="w-1 h-3 rounded-[1px] bg-[#C6FF4C]" />
                   <span>Technical Executive @ E-Cell SMVIT</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
+                  <span className="w-1 h-3 rounded-[1px] bg-[#C6FF4C]" />
                   <span>Research Engine Architect (DICE) @ wHACKiest 2026</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
+                  <span className="w-1 h-3 rounded-[1px] bg-[#C6FF4C]" />
                   <span>Finalist @ SAP Hackfest Grand Finale 2026</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
+                  <span className="w-1 h-3 rounded-[1px] bg-[#C6FF4C]" />
                   <span>Top 8 Bangalore Finalist @ IIT Delhi Blueprint 6.0</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
+                  <span className="w-1 h-3 rounded-[1px] bg-[#C6FF4C]" />
                   <span>YOLO11 Smoke & Fire Detection @ ElectroHack 4.0</span>
                 </li>
               </ul>
@@ -571,7 +565,7 @@ export default function App() {
             <div className="flex items-center gap-3">
               <span className="font-mono text-xs font-bold text-gradient-accent">02.</span>
               <h2 className="text-xl font-bold tracking-tight text-white">Featured Projects</h2>
-              <div className="h-px bg-linear-to-r from-[#22D3EE]/40 to-transparent w-24" />
+              <div className="h-px bg-linear-to-r from-[#C6FF4C]/40 to-transparent w-24" />
             </div>
 
             {/* Filter Tabs */}
@@ -597,7 +591,7 @@ export default function App() {
             {filteredProjects.map((project, index) => (
               <div 
                 key={project.id}
-                className={`group rounded-2xl bg-[#0B0B0B] border border-[#262626] hover:border-[#22D3EE]/60 transition-all flex flex-col justify-between spot overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#FAFAFA]/5 ${
+                className={`group rounded-2xl bg-[#0B0B0B] border border-[#262626] hover:border-[#C6FF4C]/60 transition-all flex flex-col justify-between spot overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#FAFAFA]/5 ${
                   filteredProjects.length > 1 &&
                   filteredProjects.length % 2 === 1 &&
                   index === filteredProjects.length - 1
@@ -607,7 +601,7 @@ export default function App() {
               >
                 <div className="p-6 space-y-4">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="px-3 py-1 rounded-full font-mono text-[11px] font-medium text-[#99F6E4] bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
+                    <span className="px-3 py-1 rounded-full font-mono text-[11px] font-medium text-[#E3FFAE] bg-[#C6FF4C]/10 border border-[#C6FF4C]/25">
                       {project.category}
                     </span>
                     <span className="text-[#737373] font-mono text-[11px]">{project.badge}</span>
@@ -624,7 +618,7 @@ export default function App() {
 
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {project.tech.map((t, i) => (
-                      <span key={i} className="px-2.5 py-0.5 rounded-md bg-[#22D3EE]/5 border border-[#22D3EE]/20 text-[11px] font-mono text-[#A5F3FC]">
+                      <span key={i} className="px-2.5 py-0.5 rounded-md bg-[#C6FF4C]/5 border border-[#C6FF4C]/20 text-[11px] font-mono text-[#E3FFAE]">
                         {t}
                       </span>
                     ))}
@@ -662,7 +656,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <span className="font-mono text-xs font-bold text-gradient-accent">03.</span>
             <h2 className="text-xl font-bold tracking-tight text-white">Technical Competencies</h2>
-            <div className="h-px bg-linear-to-r from-[#22D3EE]/40 to-transparent flex-1 max-w-xs" />
+            <div className="h-px bg-linear-to-r from-[#C6FF4C]/40 to-transparent flex-1 max-w-xs" />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -692,13 +686,13 @@ export default function App() {
           <div className="flex items-center gap-3">
             <span className="font-mono text-xs font-bold text-gradient-accent">04.</span>
             <h2 className="text-xl font-bold tracking-tight text-white">Experience & Milestones</h2>
-            <div className="h-px bg-linear-to-r from-[#22D3EE]/40 to-transparent flex-1 max-w-xs" />
+            <div className="h-px bg-linear-to-r from-[#C6FF4C]/40 to-transparent flex-1 max-w-xs" />
           </div>
 
           <div className="relative pl-6 space-y-8 border-l border-[#262626]">
             {milestones.map((item, idx) => (
               <div key={idx} className="relative group">
-                <div className="absolute -left-8 top-1.5 w-2.5 h-2.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#60A5FA] shadow-[0_0_10px_#22D3EE80] border-4 border-[#080808] group-hover:scale-125 transition-transform" />
+                <div className="absolute -left-8 top-1.5 w-2.5 h-2.5 rounded-full bg-[#C6FF4C] shadow-[0_0_10px_#C6FF4C80] border-4 border-[#080808] group-hover:scale-125 transition-transform" />
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-x-3 text-xs">
                     <span className="font-bold text-sm text-white">{item.role}</span>
@@ -719,16 +713,16 @@ export default function App() {
           <div className="flex items-center gap-3">
             <span className="font-mono text-xs font-bold text-gradient-accent">05.</span>
             <h2 className="text-xl font-bold tracking-tight text-white">Get In Touch</h2>
-            <div className="h-px bg-linear-to-r from-[#22D3EE]/40 to-transparent flex-1 max-w-xs" />
+            <div className="h-px bg-linear-to-r from-[#C6FF4C]/40 to-transparent flex-1 max-w-xs" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-4">
               <h3 className="text-2xl font-bold text-white leading-snug">
-                Have an idea? Let's build something.
+                Open to Internship & Collaboration Opportunities
               </h3>
               <p className="text-xs text-[#A3A3A3] leading-relaxed">
-                Open for collaborative hackathons, full-stack engineering initiatives, and data analytics / software engineering internship opportunities.
+                Available for full-stack, computer-vision, and data-analytics internship roles, and for hackathon teams building something that ships.
               </p>
 
               <div className="space-y-3 pt-2">
@@ -749,7 +743,7 @@ export default function App() {
                     href={linkedinUrl} 
                     target="_blank" 
                     rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-[#22D3EE]/60 transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-[#C6FF4C]/60 transition-colors"
                   >
                     <BriefcaseBusiness className="w-4 h-4 text-[#FAFAFA]" />
                     <span>LinkedIn</span>
@@ -758,7 +752,7 @@ export default function App() {
                     href={githubUrl} 
                     target="_blank" 
                     rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-[#22D3EE]/60 transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-[#C6FF4C]/60 transition-colors"
                   >
                     <GitBranch className="w-4 h-4 text-[#FAFAFA]" />
                     <span>GitHub</span>
@@ -898,7 +892,7 @@ export default function App() {
               <h4 className="text-xs font-semibold text-white uppercase tracking-wider font-mono">Technologies</h4>
               <div className="flex flex-wrap gap-1.5">
                 {selectedProject.tech.map((t, i) => (
-                  <span key={i} className="px-2.5 py-1 rounded bg-[#22D3EE]/5 border border-[#22D3EE]/20 text-[11px] font-mono text-[#A5F3FC]">
+                  <span key={i} className="px-2.5 py-1 rounded bg-[#C6FF4C]/5 border border-[#C6FF4C]/20 text-[11px] font-mono text-[#E3FFAE]">
                     {t}
                   </span>
                 ))}
@@ -965,7 +959,7 @@ export default function App() {
 
               <div>
                 <h4 className="font-bold text-white text-sm uppercase tracking-wide font-mono mb-2">Core Competencies</h4>
-                <p>Python, React, JavaScript, FastAPI, PyTorch, YOLO, OpenCV, SQL, Tableau, Power BI, Git.</p>
+                <p>Python, React, JavaScript, SQL, Tableau, Power BI, Git & GitHub.</p>
               </div>
             </div>
           </div>
