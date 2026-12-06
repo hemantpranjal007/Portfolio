@@ -254,7 +254,7 @@ export default function App() {
                 <span className="font-bold text-sm tracking-tight text-white">Hemant Pranjal</span>
                 <span className="w-2 h-2 rounded-full bg-[#C6FF4C]" />
               </div>
-              <span className="text-[11px] font-mono text-[#737373]">CSE Student · Full-Stack Developer</span>
+              <span className="text-[11px] font-mono text-[#737373]">Data Analyst · Full-Stack Developer</span>
             </div>
           </a>
 
