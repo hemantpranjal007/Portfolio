@@ -140,7 +140,7 @@ export default function App() {
         "Architected clean React-based frontend modules with enterprise design principles.",
         "Built modular UI components inspired by SAP Fiori design patterns.",
         "Implemented interactive evaluation stubs and frontend data mapping.",
-        "Contributed to the pitch deck and live demo; team successfully selected in the hackathon."
+        "Contributed to the pitch deck and live demo; team qualified as a finalist at the SAP Hackfest Grand Finale."
       ],
       demoUrl: null
     },
@@ -198,7 +198,13 @@ export default function App() {
       desc: "Leading web platform architecture and technical operations for campus entrepreneurship initiatives, including event platforms like StarPitch 4.0 using React and modern frontend tooling."
     },
     {
-      role: "Selected Finalist (Team AegisShield AI)",
+      role: "Research Engine Architect (Team Communist Party of Coders)",
+      org: "wHACKiest 2026 - RIT National Hackathon",
+      date: "Dec 2026",
+      desc: "Designed the research engine for DICE, a voice-first desktop research assistant: source discovery, sequential Playwright browsing, content extraction, and evidence and citation tracking. Stack: Python, FastAPI, Tauri 2, React, ElevenLabs."
+    },
+    {
+      role: "Finalist (Team AegisShield AI)",
       org: "SAP Hackathon Grand Finale",
       date: "2026",
       desc: "Built the frontend architecture and UI5-inspired design patterns for an AI-assisted supply chain resilience tool, qualifying for the grand finale."
@@ -435,8 +441,12 @@ export default function App() {
                   </div>
                   <div className="space-y-1 pl-3 text-[11px] border-l-2 border-[#262626]">
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A3A3A3]">M AegisShield_AI (SAP_Hackfest)</span>
+                      <span className="text-[#A3A3A3]">M DICE_Research_Engine (wHACKiest)</span>
                       <span className="text-[#4ADE80] font-bold text-[10px]">SELECTED</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[#A3A3A3]">M AegisShield_AI (SAP_Hackfest)</span>
+                      <span className="text-[#4ADE80] font-bold text-[10px]">FINALIST</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-[#A3A3A3]">M FireGuard_YOLO11_CV</span>
@@ -536,7 +546,11 @@ export default function App() {
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
-                  <span>Selected in SAP Hackfest Grand Finale 2026</span>
+                  <span>Research Engine Architect (DICE) @ wHACKiest 2026</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
+                  <span>Finalist @ SAP Hackfest Grand Finale 2026</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-linear-to-br from-[#2DD4BF] to-[#38BDF8] shadow-[0_0_8px_#2DD4BF80]" />
@@ -943,7 +957,7 @@ export default function App() {
                 <h4 className="font-bold text-white text-sm uppercase tracking-wide font-mono mb-2">Key Highlights</h4>
                 <ul className="list-disc pl-4 space-y-1">
                   <li><strong>Technical Executive</strong> at E-CELL SMVIT leading frontend digital infrastructure.</li>
-                  <li><strong>SAP Hackfest Finale 2026:</strong> Built AegisShield AI supply-chain decision platform using React & SAP UI5 patterns.</li>
+                  <li><strong>SAP Hackfest Grand Finale 2026 (Finalist):</strong> Built AegisShield AI supply-chain decision platform using React & SAP UI5 patterns.</li>
                   <li><strong>ElectroHack 4.0:</strong> Implemented real-time smoke & fire detection using YOLO11 and FastAPI.</li>
                   <li><strong>IIT Delhi Blueprint 6.0:</strong> Shortlisted in Top 8 teams in Bangalore (DeepTech & AI).</li>
                 </ul>
