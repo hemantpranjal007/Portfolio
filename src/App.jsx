@@ -13,6 +13,13 @@ import {
 } from 'lucide-react';
 
 import CursorDot from './CursorDot';
+import profilePhoto1 from './assets/profile_1.jpg';
+import profilePhoto2 from './assets/profile_2.jpg';
+import profilePhoto3 from './assets/profile_3.jpg';
+import profilePhoto4 from './assets/profile_4.jpg';
+import profilePhoto5 from './assets/profile_5.jpg';
+
+const profilePhotos = [profilePhoto1, profilePhoto2, profilePhoto3, profilePhoto4, profilePhoto5];
 
 const currentYear = new Date().getFullYear();
 
@@ -24,6 +31,17 @@ export default function App() {
   const [isSending, setIsSending] = useState(false);
   const [formError, setFormError] = useState('');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  // Rotate the hero profile photo every second
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const id = setInterval(() => {
+      setPhotoIndex((i) => (i + 1) % profilePhotos.length);
+    }, 2500);
+    return () => clearInterval(id);
+  }, []);
 
 
   // Scroll-reveal, progress bar, and cursor spotlight on cards
@@ -218,43 +236,63 @@ export default function App() {
     }
   ];
 
+  const certifications = [
+    { title: "Frontend Developer (React)", issuer: "HackerRank", link: "https://www.hackerrank.com/certificates/c12039af0ed3" },
+    { title: "wHACKiest 2026 \u2013 National Hackathon", issuer: "CodeRIT" },
+    { title: "Innovation And Design Thinking", issuer: "Reap Benefit" },
+    { title: "Business Analysis", issuer: "HCL GUVI", link: "https://www.guvi.in/share-certificate/72U1Qb7K409Z983O97" },
+    { title: "Career Essentials in Generative AI", issuer: "Microsoft", link: "https://www.linkedin.com/learning/certificates/586bfe0536bc2aaacb7a38e0b8559994174ff9a42d4567c6b7a3e687cab2140e" },
+    { title: "Microsoft 365 Copilot for Work", issuer: "LinkedIn Learning Community", link: "https://www.linkedin.com/learning/certificates/de2e4bfc1aad4d3cf31b5b7da643792f2f611e1190276e6538f72a2fa6d06501" },
+    { title: "Deloitte Australia - Data Analytics Job Simulation", issuer: "Forage", link: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_695e2fb5487d6ae0f5c89ad2_1767811670257_completion_certificate.pdf" },
+  ];
+
   const milestones = [
     {
+      label: "Leadership",
       role: "Technical Executive",
       org: "E-CELL SMVIT",
       date: "Oct 2026 - Present",
-      desc: "Leading web platform architecture and technical operations for campus entrepreneurship initiatives, including event platforms like StarPitch 4.0 using React and modern frontend tooling."
+      desc: "Leading web platform architecture and technical operations for campus entrepreneurship initiatives, including event platforms like StarPitch 4.0 using React and modern frontend tooling.",
+      tags: ["Leadership", "React", "Campus"]
     },
     {
+      label: "Hackathon",
       role: "Research Engine Architect (Team Communist Party of Coders)",
       org: "wHACKiest 2026 - RIT National Hackathon",
       date: "Dec 2026",
-      desc: "Designed the research engine for DICE, a voice-first desktop research assistant: source discovery, sequential Playwright browsing, content extraction, and evidence and citation tracking. Stack: Python, FastAPI, Tauri 2, React, ElevenLabs."
+      desc: "Designed the research engine for DICE, a voice-first desktop research assistant: source discovery, sequential Playwright browsing, content extraction, and evidence and citation tracking. Stack: Python, FastAPI, Tauri 2, React, ElevenLabs.",
+      tags: ["Hackathon", "Python", "FastAPI", "Tauri"]
     },
     {
+      label: "Hackathon",
       role: "Finalist (Team AegisShield AI)",
       org: "SAP Hackathon Grand Finale",
       date: "2026",
-      desc: "Built the frontend architecture and UI5-inspired design patterns for an AI-assisted supply chain resilience tool, qualifying for the grand finale."
+      desc: "Built the frontend architecture and UI5-inspired design patterns for an AI-assisted supply chain resilience tool, qualifying for the grand finale.",
+      tags: ["Finalist", "React", "SAP UI5"]
     },
     {
+      label: "Hackathon",
       role: "Project Developer (FireGuard AI)",
       org: "ElectroHack 4.0 (KSIT Bengaluru)",
       date: "Sept 2026",
-      desc: "Built and deployed a YOLO11 computer vision detection pipeline for automated smoke and fire identification in a 24-hour national hackathon."
+      desc: "Built and deployed a YOLO11 computer vision detection pipeline for automated smoke and fire identification in a 24-hour national hackathon.",
+      tags: ["Hackathon", "YOLO11", "OpenCV"]
     },
     {
+      label: "Competition",
       role: "Top 8 Bangalore Finalist",
       org: "Blueprint 6.0 - eDC IIT Delhi",
       date: "2026",
-      desc: "Recognized among the Top 8 startup teams in Bangalore under the DeepTech & AI track during offline jury pitching rounds."
+      desc: "Recognized among the Top 8 startup teams in Bangalore under the DeepTech & AI track during offline jury pitching rounds.",
+      tags: ["Top 8", "DeepTech", "Pitch"]
     }
   ];
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#FAFAFA] selection:bg-[#A855F7]/30 selection:text-white">
+    <div className="min-h-screen bg-[#080808] text-[#FAFAFA] selection:bg-white/30 selection:text-white">
       <CursorDot />
-      <div id="scroll-progress" aria-hidden="true" className="fixed top-0 left-0 right-0 h-0.5 z-50 origin-left scale-x-0 bg-linear-to-r from-[#FF6EC7] to-[#A855F7]" />
+      <div id="scroll-progress" aria-hidden="true" className="fixed top-0 left-0 right-0 h-0.5 z-50 origin-left scale-x-0 bg-linear-to-r from-white to-[#B0B0B0]" />
       
       {/* Single soft hero glow — the one background treatment on this page */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-225 overflow-hidden pointer-events-none z-0">
@@ -283,6 +321,7 @@ export default function App() {
             <a href="#projects" className="hover:text-white transition-colors">Projects</a>
             <a href="#skills" className="hover:text-white transition-colors">Skills</a>
             <a href="#experience" className="hover:text-white transition-colors">Experience</a>
+            <a href="#certifications" className="hover:text-white transition-colors">Certifications</a>
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>
           </nav>
 
@@ -292,7 +331,7 @@ export default function App() {
               href="/Hemant%20Pranjal%20%E2%80%94%20Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-white/30 transition-all"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-white/30 transition-all hover-lift"
             >
               <FileText className="w-3.5 h-3.5 text-[#A3A3A3]" />
               <span>Resume</span>
@@ -309,14 +348,22 @@ export default function App() {
       </header>
 
       {/* MAIN CONTAINER */}
-      <main className="relative z-10 max-w-6xl mx-auto px-6 pt-12 pb-24 space-y-28">
+      <main className="relative z-10 max-w-6xl mx-auto px-6 pt-12 pb-28 space-y-32">
 
         {/* HERO SECTION */}
-        <section className="pt-4 md:pt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <section className="pt-4 md:pt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* Left Column: Heading & Description */}
           <div className="lg:col-span-7 space-y-6">
 
+            {/* Eyebrow / availability badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111111] border border-[#262626] text-[11px] font-mono text-[#D4D4D4]">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping-slow absolute inline-flex h-full w-full rounded-full bg-white/60" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+              </span>
+              Available for internships &middot; Open to work
+            </div>
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
@@ -340,7 +387,7 @@ export default function App() {
               </a>
               <a 
                 href="#contact" 
-                className="px-6 py-3 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-white/30 transition-colors"
+                className="px-6 py-3 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-white/30 transition-colors hover-lift"
               >
                 Get in Touch
               </a>
@@ -382,103 +429,89 @@ export default function App() {
               </a>
             </div>
 
+            {/* Scroll cue */}
+            <a href="#about" aria-label="Scroll to About section" className="hidden sm:inline-flex items-center gap-2 pt-10 text-[11px] font-mono text-[#737373] hover:text-white transition-colors group">
+              <span className="w-8 h-8 rounded-full border border-[#262626] flex items-center justify-center group-hover:border-white/30 transition-colors animate-bounce-slow">
+                <ChevronRight className="w-3.5 h-3.5 rotate-90" />
+              </span>
+              <span className="uppercase tracking-widest">Scroll</span>
+            </a>
+
           </div>
 
-          {/* Right Column: Custom Terminal Widget */}
+          {/* Right Column: Visual Artifact Card */}
           <div className="lg:col-span-5">
-            <div className="term-frame rounded-2xl p-px"><div className="rounded-2xl bg-linear-to-b from-[#161616] to-[#0A0A0A] backdrop-blur-md overflow-hidden shadow-2xl shadow-cyan-500/10">
-              
-              {/* Terminal Title Bar */}
-              <div className="flex items-center justify-between px-4 py-3 border-b border-[#1C1C1C] bg-[#080808]/70">
-                <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
-                </div>
-                <span className="text-[11px] font-mono text-[#737373]">hemant@mvit-workspace ~</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#111111] border border-[#262626] text-[#FAFAFA]">
-                  bash
-                </span>
-              </div>
+            <div className="rounded-2xl p-px bg-linear-to-br from-white/25 via-white/5 to-transparent">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-white/5 aspect-[4/5]">
 
-              {/* Terminal Body */}
-              <div className="p-5 font-mono text-xs space-y-4 leading-relaxed">
-                
-                {/* Command 1: who am i */}
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#FAFAFA]">
-                    <span className="text-[#C084FC]">$</span>
-                    <span className="text-white">who am i</span>
-                  </div>
-                  <div className="text-[#FAFAFA] pl-3 text-[11px]">
-                    Hemant Pranjal (CSE Sophomore @ Sir MVIT)
-                  </div>
+                {/* Photo */}
+                <div className="absolute inset-0 bg-[#0A0A0A]" />
+                {profilePhotos.map((src, i) => (
+                  <img
+                    key={i}
+                    src={src}
+                    alt="Hemant Pranjal"
+                    className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-in-out ${
+                      i === photoIndex ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                ))}
+                <div className="absolute inset-0 bg-[#080808]/15" />
+
+                {/* Top overlay tags */}
+                <div className="absolute top-0 inset-x-0 flex items-center justify-between px-4 py-3 text-[10px] font-mono tracking-wider text-[#A3A3A3] bg-linear-to-b from-[#0A0A0A]/90 to-transparent">
+                  <span>FIG. 01 &middot; DEV_PROFILE</span>
+                  <span className="flex items-center gap-1.5 text-[#D4D4D4]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping-slow" />
+                    LIVE // OPEN_TO_WORK
+                  </span>
                 </div>
 
-                {/* Command 2: cat stack.json */}
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#FAFAFA]">
-                    <span className="text-[#C084FC]">$</span>
-                    <span className="text-white">cat stack.json</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-1 pl-3 text-[11px]">
-                    <div>
-                      <span className="text-[#737373]">primary: </span>
-                      <span className="text-[#5EEAD4]">"Python"</span>
-                    </div>
-                    <div>
-                      <span className="text-[#737373]">frontend: </span>
-                      <span className="text-[#67E8F9]">"React.js"</span>
-                    </div>
-                    <div>
-                      <span className="text-[#737373]">tools: </span>
-                      <span className="text-[#FCD34D]">"Power BI,Tableau"</span>
-                    </div>
-                    <div>
-                      <span className="text-[#737373]">backend: </span>
-                      <span className="text-[#FDBA74]">"FastAPI"</span>
+                {/* Bottom overlay info bar */}
+                <div className="absolute bottom-0 inset-x-0 p-5 bg-linear-to-t from-[#080808] via-[#080808]/90 to-transparent">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="w-2 h-2 bg-white rounded-sm" />
+                    <span className="text-[11px] font-mono tracking-wider text-[#D4D4D4]">HEMANT PRANJAL</span>
+                    <div className="flex items-center gap-1 ml-auto">
+                      {profilePhotos.map((_, i) => (
+                        <span
+                          key={i}
+                          className={`h-1 rounded-full transition-all duration-500 ${
+                            i === photoIndex ? 'w-4 bg-white' : 'w-1 bg-[#404040]'
+                          }`}
+                        />
+                      ))}
                     </div>
                   </div>
-                </div>
-
-                {/* Command 3: git status --short */}
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#FAFAFA]">
-                    <span className="text-[#C084FC]">$</span>
-                    <span className="text-white">git status --short</span>
-                  </div>
-                  <div className="space-y-1 pl-3 text-[11px] border-l-2 border-[#262626]">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#A3A3A3]">M DICE_Research_Engine (wHACKiest)</span>
-                      <span className="text-[#4ADE80] font-bold text-[10px]">SELECTED</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#A3A3A3]">M AegisShield_AI (SAP_Hackfest)</span>
-                      <span className="text-[#4ADE80] font-bold text-[10px]">FINALIST</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#A3A3A3]">M FireGuard_YOLO11_CV</span>
-                      <span className="text-[#737373] font-bold text-[10px]">EVALUATED</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#A3A3A3]">M IITDelhi_Blueprint_6.0</span>
-                      <span className="text-[#4ADE80] font-bold text-[10px]">TOP_8_BLR</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Terminal Footer Status */}
-                <div className="pt-3 border-t border-[#1C1C1C] flex items-center justify-between text-[11px] text-[#737373]">
-                  <div className="flex items-center gap-2 text-[#86EFAC]">
-                    <span className="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_8px_#10B981]" />
-                    <span>SysOps: Online & Deploy Ready</span>
-                  </div>
-                  <span>Bangalore, IN</span>
+                  <h3 className="text-2xl font-extrabold text-white leading-tight">
+                    Data Analyst &amp;<br />Full-Stack Developer
+                  </h3>
+                  <p className="text-xs text-[#A3A3A3] mt-1.5">Bangalore, India &middot; Remote-friendly</p>
                 </div>
 
               </div>
+            </div>
 
-            </div></div>
+            {/* Footer meta row (outside the card, mirrors a terminal-style status line) */}
+            <div className="flex items-center justify-between mt-3 px-1 text-[11px] font-mono text-[#737373]">
+              <span>Role: Full-Stack / AI-ML</span>
+              <span>Stack: Python &middot; React &middot; FastAPI</span>
+            </div>
+          </div>
+
+          {/* Quick-stat strip spanning the full hero width */}
+          <div className="lg:col-span-12 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 mt-2 border-t border-[#1C1C1C]">
+            {[
+              { label: "Architecture", value: "Full-Stack", caption: "React \u00b7 Node \u00b7 FastAPI" },
+              { label: "Core", value: "B.E. CSE", caption: "Sir MVIT (8.13 CGPA)" },
+              { label: "Shipped", value: "5+ Projects", caption: "Web, CV & AI" },
+            ].map((stat) => (
+              <div key={stat.label} className="rounded-2xl bg-[#0B0B0B] border border-[#262626] p-5 hover:border-white/30 transition-colors hover-lift">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#737373]">{stat.label}</span>
+                <div className="text-xl font-bold text-white mt-2">{stat.value}</div>
+                <div className="text-xs text-[#A3A3A3] mt-1">{stat.caption}</div>
+              </div>
+            ))}
           </div>
 
         </section>
@@ -564,7 +597,7 @@ export default function App() {
             {filteredProjects.map((project, index) => (
               <div 
                 key={project.id}
-                className={`group rounded-2xl bg-[#0B0B0B] border border-[#262626] hover:border-white/30 transition-all flex flex-col justify-between spot overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#FAFAFA]/5 ${
+                className={`group rounded-2xl bg-[#0B0B0B] border border-[#262626] hover:border-white/40 transition-all flex flex-col justify-between spot overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-white/15 ${
                   filteredProjects.length > 1 &&
                   filteredProjects.length % 2 === 1 &&
                   index === filteredProjects.length - 1
@@ -591,7 +624,7 @@ export default function App() {
 
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {project.tech.map((t, i) => (
-                      <span key={i} className="px-2.5 py-0.5 rounded-md bg-[#080808] border border-[#262626] text-[11px] font-mono text-[#D4D4D4]">
+                      <span key={i} className="px-2.5 py-0.5 rounded-md bg-[#080808] border border-[#262626] text-[11px] font-mono text-[#D4D4D4] hover:border-white/30 hover-lift transition-colors">
                         {t}
                       </span>
                     ))}
@@ -643,7 +676,7 @@ export default function App() {
                   {group.skills.map((s, i) => (
                     <span 
                       key={i} 
-                      className="px-3 py-1 rounded-lg bg-[#080808] border border-[#262626] text-xs font-mono text-[#D4D4D4] hover:text-white hover:border-[#FAFAFA]/40 transition-colors"
+                      className="px-3 py-1 rounded-lg bg-[#080808] border border-[#262626] text-xs font-mono text-[#D4D4D4] hover:text-white hover:border-[#FAFAFA]/40 transition-colors hover-lift"
                     >
                       {s}
                     </span>
@@ -662,21 +695,72 @@ export default function App() {
             <div className="h-px bg-linear-to-r from-white/15 to-transparent flex-1 max-w-xs" />
           </div>
 
-          <div className="relative pl-6 space-y-8 border-l border-[#262626]">
+          <div className="divide-y divide-[#1C1C1C] border-t border-b border-[#1C1C1C]">
             {milestones.map((item, idx) => (
-              <div key={idx} className="relative group">
-                <div className={`absolute -left-8 top-1.5 w-2.5 h-2.5 rounded-full border-4 border-[#080808] group-hover:scale-125 transition-transform ${idx === 0 ? 'bg-linear-to-br from-[#FF6EC7] to-[#A855F7] shadow-[0_0_10px_#A855F780]' : 'bg-[#404040]'}`} />
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-x-3 text-xs">
+              <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 py-6 group">
+                {/* Label column */}
+                <div className="sm:col-span-3 flex sm:flex-col items-center sm:items-start justify-between sm:gap-1.5">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#737373] group-hover:text-white transition-colors">{item.label}</span>
+                  <span className="text-[11px] font-mono text-[#525252]">{item.date}</span>
+                </div>
+                {/* Content column */}
+                <div className="sm:col-span-9 space-y-2">
+                  <div className="flex flex-wrap items-baseline gap-x-3">
                     <span className="font-bold text-sm text-white">{item.role}</span>
-                    <span className="text-[#FAFAFA] font-medium">@ {item.org}</span>
-                    <span className="font-mono text-[11px] text-[#737373]">({item.date})</span>
+                    <span className="text-[#A3A3A3] text-xs font-medium">@ {item.org}</span>
                   </div>
                   <p className="text-xs text-[#A3A3A3] leading-relaxed max-w-2xl">
                     {item.desc}
                   </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {item.tags.map((t) => (
+                      <span key={t} className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono text-[#D4D4D4] hover:border-white/30 hover-lift transition-colors">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CERTIFICATIONS SECTION */}
+        <section id="certifications" className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-xs font-bold text-[#737373]">05.</span>
+              <h2 className="text-xl font-bold tracking-tight text-white">Professional Certifications</h2>
+              <div className="h-px bg-linear-to-r from-white/15 to-transparent flex-1 max-w-xs" />
+            </div>
+            <span className="font-mono text-xs text-[#737373]">{certifications.length} Credentials</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {certifications.map((c, i) => (
+              c.link ? (
+                <a
+                  key={i}
+                  href={c.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between gap-3 rounded-xl bg-[#0B0B0B] border border-[#262626] p-4 hover:border-white/30 transition-colors hover-lift"
+                >
+                  <div>
+                    <div className="font-semibold text-sm text-white">{c.title}</div>
+                    <div className="text-xs text-[#737373] font-mono mt-0.5">{c.issuer}</div>
+                  </div>
+                  <ExternalLink className="w-4 h-4 text-[#737373] shrink-0" />
+                </a>
+              ) : (
+              <div key={i} className="flex items-center justify-between gap-3 rounded-xl bg-[#0B0B0B] border border-[#262626] p-4 hover:border-white/30 transition-colors hover-lift">
+                <div>
+                  <div className="font-semibold text-sm text-white">{c.title}</div>
+                  <div className="text-xs text-[#737373] font-mono mt-0.5">{c.issuer}</div>
+                </div>
+                <ExternalLink className="w-4 h-4 text-[#737373] shrink-0" />
+              </div>
+              )
             ))}
           </div>
         </section>
@@ -684,7 +768,7 @@ export default function App() {
         {/* CONTACT SECTION */}
         <section id="contact" className="space-y-8">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-bold text-[#737373]">05.</span>
+            <span className="font-mono text-xs font-bold text-[#737373]">06.</span>
             <h2 className="text-xl font-bold tracking-tight text-white">Get In Touch</h2>
             <div className="h-px bg-linear-to-r from-white/15 to-transparent flex-1 max-w-xs" />
           </div>
@@ -716,7 +800,7 @@ export default function App() {
                     href={linkedinUrl} 
                     target="_blank" 
                     rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-white/30 transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-white/30 transition-colors hover-lift"
                   >
                     <BriefcaseBusiness className="w-4 h-4 text-[#FAFAFA]" />
                     <span>LinkedIn</span>
@@ -725,7 +809,7 @@ export default function App() {
                     href={githubUrl} 
                     target="_blank" 
                     rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-white/30 transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-white/30 transition-colors hover-lift"
                   >
                     <GitBranch className="w-4 h-4 text-[#FAFAFA]" />
                     <span>GitHub</span>
