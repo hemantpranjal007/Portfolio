@@ -12,8 +12,8 @@ function CursorDotInner() {
 
   useEffect(() => {
     let cleanup = () => {};
-    try { cleanup = init() || cleanup; } catch (e) { console.warn('[CursorDot] disabled:', e); }
-    return () => { try { cleanup(); } catch (e) { /* noop */ } };
+    try { cleanup = init() || cleanup; } catch (error) { console.warn('[CursorDot] disabled:', error); }
+    return () => { try { cleanup(); } catch { /* noop */ } };
 
     function init() {
       if (!window.matchMedia('(pointer: fine)').matches) return;

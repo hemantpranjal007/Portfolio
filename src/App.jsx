@@ -80,7 +80,7 @@ export default function App() {
     document.addEventListener('pointermove', onMove, { passive: true });
     onScroll();
     return () => {
-      io && io.disconnect();
+      if (io) io.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('pointermove', onMove);
@@ -442,7 +442,7 @@ export default function App() {
           {/* Right Column: Visual Artifact Card */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl p-px bg-linear-to-br from-white/25 via-white/5 to-transparent">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-white/5 aspect-[4/5]">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-white/5 aspect-4/5">
 
                 {/* Photo */}
                 <div className="absolute inset-0 bg-[#0A0A0A]" />
