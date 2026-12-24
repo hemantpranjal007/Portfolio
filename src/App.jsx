@@ -19,13 +19,14 @@ import ProjectPreview from './ProjectPreview';
 import profilePhoto3 from './assets/profile_3.jpg';
 import profilePhoto4 from './assets/profile_4.jpg';
 import profilePhoto5 from './assets/profile_5.jpg';
+import profilePhoto6 from './assets/profile_6.jpg';
 import fireguard1 from './assets/fireguard_1.jpg';
 import fireguard2 from './assets/fireguard_2.jpg';
 import fireguard3 from './assets/fireguard_3.jpg';
 import stockroomPreview from './assets/stockroom_preview.jpg';
 import aegisshieldPreview from './assets/aegisshield_preview.jpg';
 
-const profilePhotos = [profilePhoto3, profilePhoto4, profilePhoto5];
+const profilePhotos = [profilePhoto3, profilePhoto4, profilePhoto5, profilePhoto6];
 
 const currentYear = new Date().getFullYear();
 
