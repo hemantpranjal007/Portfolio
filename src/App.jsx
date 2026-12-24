@@ -5,6 +5,7 @@ import {
   Send, 
   X,
   ExternalLink,
+  ArrowUpRight,
   MapPin,
   BriefcaseBusiness,
   GitBranch,
@@ -13,11 +14,18 @@ import {
 } from 'lucide-react';
 
 import CursorDot from './CursorDot';
+import OpeningPreloader from './OpeningPreloader';
+import ProjectPreview from './ProjectPreview';
 import profilePhoto1 from './assets/profile_1.jpg';
 import profilePhoto2 from './assets/profile_2.jpg';
 import profilePhoto3 from './assets/profile_3.jpg';
 import profilePhoto4 from './assets/profile_4.jpg';
 import profilePhoto5 from './assets/profile_5.jpg';
+import fireguard1 from './assets/fireguard_1.jpg';
+import fireguard2 from './assets/fireguard_2.jpg';
+import fireguard3 from './assets/fireguard_3.jpg';
+import stockroomPreview from './assets/stockroom_preview.jpg';
+import aegisshieldPreview from './assets/aegisshield_preview.jpg';
 
 const profilePhotos = [profilePhoto1, profilePhoto2, profilePhoto3, profilePhoto4, profilePhoto5];
 
@@ -143,6 +151,7 @@ export default function App() {
         "Constructed FastAPI endpoints handling image ingestion and returning bounding box predictions.",
         "Built dynamic dashboard connecting video feeds to backend detection endpoints."
       ],
+      previewImages: [fireguard1, fireguard2, fireguard3],
       demoUrl: null
     },
     {
@@ -160,6 +169,7 @@ export default function App() {
         "Implemented interactive evaluation stubs and frontend data mapping.",
         "Contributed to the pitch deck and live demo; team qualified as a finalist at the SAP Hackfest Grand Finale."
       ],
+      previewImages: [aegisshieldPreview],
       demoUrl: null
     },
     {
@@ -178,6 +188,7 @@ export default function App() {
         "Implemented idempotent sales (client-generated idempotency key), tenant-scoped login disambiguation for username collisions across shops, and multi-tenancy with invite-code staff onboarding and server-enforced role-based access.",
         "Wrote 75+ tests (Vitest, Supertest) covering auth, RBAC, checkout atomicity, idempotency, concurrency, and tenant isolation; deployed via Docker on Render with Neon serverless Postgres and GitHub Actions CI."
       ],
+      previewImages: [stockroomPreview],
       demoUrl: "https://stockroom-inventory-system.onrender.com/"
     },
     {
@@ -291,6 +302,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#080808] text-[#FAFAFA] selection:bg-white/30 selection:text-white">
+      <OpeningPreloader year={currentYear} />
       <CursorDot />
       <div id="scroll-progress" aria-hidden="true" className="fixed top-0 left-0 right-0 h-0.5 z-50 origin-left scale-x-0 bg-linear-to-r from-white to-[#B0B0B0]" />
       
@@ -300,23 +312,17 @@ export default function App() {
         <div className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-b from-transparent to-[#080808]" />
       </div>
 
-      {/* NAVBAR */}
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-[#080808]/85 border-b border-[#1C1C1C]">
-        <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-          
-          {/* Logo / Identity */}
-          <a href="#" className="flex items-center gap-3 group">
-            <span className="w-10 h-10 rounded-xl bg-[#111111] border border-[#262626] flex items-center justify-center font-mono font-bold text-xs text-[#FAFAFA] group-hover:border-white/30 transition-colors">
-              HP
-            </span>
-            <div className="flex flex-col">
-              <span className="font-bold text-sm tracking-tight text-white">Hemant Pranjal</span>
-              <span className="text-[11px] font-mono text-[#737373]">Data Analyst · Full-Stack Developer</span>
-            </div>
+      {/* NAVBAR — floating monochrome pill */}
+      <header className="sticky top-0 z-40 pt-4 px-4 sm:px-6 pointer-events-none">
+        <div className="pointer-events-auto max-w-5xl mx-auto h-14 pl-5 pr-2 rounded-full bg-[#111111]/80 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.65)] flex items-center justify-between gap-4">
+
+          {/* Minimal Wordmark */}
+          <a href="#" className="font-extrabold text-base tracking-tight text-white hover:opacity-90 transition-opacity shrink-0">
+            Hemant<span className="text-[#737373]">.</span>
           </a>
 
           {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-[#A3A3A3]">
+          <nav className="hidden md:flex items-center gap-6 lg:gap-7 text-xs font-medium text-[#A3A3A3]">
             <a href="#about" className="hover:text-white transition-colors">About</a>
             <a href="#projects" className="hover:text-white transition-colors">Projects</a>
             <a href="#skills" className="hover:text-white transition-colors">Skills</a>
@@ -325,22 +331,23 @@ export default function App() {
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>
           </nav>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-3">
+          {/* Action Pills */}
+          <div className="flex items-center gap-1.5 shrink-0">
             <a
               href="/Hemant%20Pranjal%20%E2%80%94%20Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#111111] border border-[#262626] text-xs font-semibold text-white hover:border-white/30 transition-all hover-lift"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium text-[#D4D4D4] hover:text-white hover:bg-white/5 transition-colors"
             >
               <FileText className="w-3.5 h-3.5 text-[#A3A3A3]" />
               <span>Resume</span>
             </a>
-            <a 
+            <a
               href="#contact"
-              className="px-4 py-2 rounded-lg btn-accent text-xs font-bold transition-all "
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full btn-accent text-xs font-bold transition-all"
             >
-              Contact
+              <span>Contact</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
@@ -567,22 +574,26 @@ export default function App() {
 
         {/* FEATURED PROJECTS */}
         <section id="projects" className="space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-xs font-bold text-[#737373]">02.</span>
-              <h2 className="text-xl font-bold tracking-tight text-white">Featured Projects</h2>
-              <div className="h-px bg-linear-to-r from-white/15 to-transparent w-24" />
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.24em] text-[#737373]">
+                <span className="w-6 h-px bg-[#525252]" />
+                <span>// PORTFOLIO WORK</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] text-white leading-tight">
+                Featured Engineering <span className="text-[#737373]">Projects</span>
+              </h2>
             </div>
 
             {/* Filter Tabs */}
-            <div className="inline-flex p-1 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs">
+            <div className="inline-flex self-start lg:self-auto p-1 rounded-full bg-[#0C0C0C] border border-white/10 text-xs">
               {projectCategories.map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-4 py-1.5 rounded-lg transition-all font-medium ${
-                    activeTab === tab 
-                      ? 'btn-accent font-bold' 
+                  className={`px-3.5 py-1.5 rounded-full transition-all font-medium ${
+                    activeTab === tab
+                      ? 'btn-accent font-bold'
                       : 'text-[#A3A3A3] hover:text-white'
                   }`}
                 >
@@ -592,68 +603,88 @@ export default function App() {
             </div>
           </div>
 
-          {/* Project Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filteredProjects.map((project, index) => (
-              <div 
-                key={project.id}
-                className={`group rounded-2xl bg-[#0B0B0B] border border-[#262626] hover:border-white/40 transition-all flex flex-col justify-between spot overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-white/15 ${
-                  filteredProjects.length > 1 &&
-                  filteredProjects.length % 2 === 1 &&
-                  index === filteredProjects.length - 1
-                    ? 'md:col-span-2'
-                    : ''
-                }`}
-              >
-                <div className="p-6 space-y-4">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="px-3 py-1 rounded-full font-mono text-[11px] font-medium text-[#D4D4D4] bg-white/5 border border-white/10">
-                      {project.category}
-                    </span>
-                    <span className="text-[#737373] font-mono text-[11px]">{project.badge}</span>
-                  </div>
-
+          {/* 3-Column Project Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredProjects.map((project, index) => {
+              const projectNumber = String(index + 1).padStart(2, '0');
+              return (
+                <article
+                  key={project.id}
+                  className="group rounded-2xl bg-[#0C0C0C] border border-white/[0.08] hover:border-white/25 transition-all duration-300 flex flex-col justify-between spot overflow-hidden shadow-[0_16px_40px_-24px_rgba(0,0,0,0.85)]"
+                >
                   <div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-[#FAFAFA] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs text-[#A3A3A3] mt-2 leading-relaxed">
-                      {project.shortDesc}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {project.tech.map((t, i) => (
-                      <span key={i} className="px-2.5 py-0.5 rounded-md bg-[#080808] border border-[#262626] text-[11px] font-mono text-[#D4D4D4] hover:border-white/30 hover-lift transition-colors">
-                        {t}
+                    {/* Compact top bar: // PROJECT 0X + category pill */}
+                    <div className="px-5 pt-4 pb-3 flex items-center justify-between gap-3">
+                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#6B6B6B]">
+                        // PROJECT {projectNumber}
                       </span>
-                    ))}
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#141414] border border-white/10 text-[10px] font-medium text-[#E5E5E5]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/80" />
+                        <span>{project.category}</span>
+                      </span>
+                    </div>
+
+                    {/* Compact live URL / tailored preview window */}
+                    <ProjectPreview project={project} />
+
+                    {/* Compact title, description & stack pills */}
+                    <div className="px-5 pt-4 pb-4 space-y-3">
+                      <div className="space-y-1.5">
+                        <h3 className="text-[17px] font-extrabold tracking-tight text-white leading-snug line-clamp-1">
+                          {project.title}
+                        </h3>
+                        <p className="text-xs text-[#A3A3A3] leading-relaxed line-clamp-2 min-h-[2.25rem]">
+                          {project.shortDesc}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tech.slice(0, 4).map((t, i) => (
+                          <span
+                            key={i}
+                            className="px-2 py-0.5 rounded-md bg-[#141414] border border-white/[0.07] text-[10px] font-mono text-[#CCCCCC]"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                        {project.tech.length > 4 && (
+                          <span className="px-2 py-0.5 rounded-md bg-[#141414] border border-white/[0.07] text-[10px] font-mono text-[#737373]">
+                            +{project.tech.length - 4}
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
 
-                <div className="px-6 py-3.5 bg-[#080808]/80 border-t border-[#262626] flex items-center justify-between text-xs">
-                  <button 
-                    onClick={() => setSelectedProject(project)}
-                    className="font-medium text-[#FAFAFA] hover:underline flex items-center gap-1"
-                  >
-                    <span>View Case Study</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-
-                  {project.demoUrl && (
-                    <a 
-                      href={project.demoUrl} 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="text-[#A3A3A3] hover:text-white transition-colors flex items-center gap-1"
+                  {/* Compact bottom hairline action bar */}
+                  <div className="mx-5 py-3.5 border-t border-white/[0.08] flex items-center justify-between gap-4">
+                    <button
+                      onClick={() => setSelectedProject(project)}
+                      className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white hover:text-[#D4D4D4] transition-colors"
                     >
-                      <ExternalLink className="w-3.5 h-3.5 text-[#FAFAFA]" />
-                      <span>Live Demo</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
+                      <span>Case Study</span>
+                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </button>
+
+                    {project.demoUrl ? (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[10px] text-[#8A8A8A] hover:text-white transition-colors"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <span className="font-mono text-[10px] text-[#525252] truncate">
+                        {project.badge}
+                      </span>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -766,145 +797,219 @@ export default function App() {
         </section>
 
         {/* CONTACT SECTION */}
-        <section id="contact" className="space-y-8">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-bold text-[#737373]">06.</span>
-            <h2 className="text-xl font-bold tracking-tight text-white">Get In Touch</h2>
-            <div className="h-px bg-linear-to-r from-white/15 to-transparent flex-1 max-w-xs" />
+        <section id="contact" className="relative border-t border-[#181818] pt-20 sm:pt-28">
+          {/* Full-bleed outlined background watermark with soft vertical fade */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none overflow-hidden absolute top-6 sm:top-10 left-1/2 -translate-x-1/2 w-screen flex justify-center z-0"
+          >
+            <span className="contact-watermark font-black uppercase tracking-[-0.03em] leading-[0.85] text-[clamp(5.2rem,20vw,18rem)] whitespace-nowrap">
+              CONTACT
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <h3 className="text-2xl font-bold text-white leading-snug">
-                Open to Internship & Collaboration Opportunities
-              </h3>
-              <p className="text-xs text-[#A3A3A3] leading-relaxed">
-                Available for full-stack, computer-vision, and data-analytics internship roles, and for hackathon teams building something that ships.
-              </p>
+          <div className="relative z-10 space-y-12 sm:space-y-16">
+            {/* Editorial heading */}
+            <div className="space-y-4 pt-4 sm:pt-8">
+              <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.24em] text-[#737373]">
+                <span className="w-6 h-px bg-[#525252]" />
+                <span>// GET IN TOUCH</span>
+              </div>
+              <h2 className="text-4xl sm:text-5xl lg:text-[4rem] font-black tracking-[-0.035em] leading-[1.04] text-white">
+                Let's build something <span className="text-[#737373]">together.</span>
+              </h2>
+            </div>
 
-              <div className="space-y-3 pt-2">
-                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs">
-                  <Mail className="w-4 h-4 text-[#FAFAFA]" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* Left Column: Copy + Hairline Contact Links */}
+              <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+                <p className="text-sm text-[#A3A3A3] leading-relaxed max-w-sm">
+                  Have a role, a project, or an idea? Available for full-stack, computer-vision, and data-analytics internships and hackathon builds.
+                </p>
+
+                <div className="divide-y divide-[#1C1C1C] border-t border-b border-[#1C1C1C]">
                   <a
                     href="https://mail.google.com/mail/?view=cm&fs=1&to=hemantpranjaldev@gmail.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-white truncate flex-1 hover:text-[#FAFAFA] transition-colors"
+                    className="group flex items-center justify-between gap-4 py-4 text-xs transition-colors"
                   >
-                    {email}
+                    <span className="font-mono uppercase tracking-wider text-[#737373] group-hover:text-[#A3A3A3]">Email</span>
+                    <span className="flex items-center gap-1.5 font-medium text-white group-hover:text-[#D4D4D4] truncate">
+                      <span className="truncate">{email}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#737373] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </a>
+
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center justify-between gap-4 py-4 text-xs transition-colors"
+                  >
+                    <span className="font-mono uppercase tracking-wider text-[#737373] group-hover:text-[#A3A3A3]">GitHub</span>
+                    <span className="flex items-center gap-1.5 font-medium text-white group-hover:text-[#D4D4D4]">
+                      <span>github.com/hemantpranjal007</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#737373] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </a>
+
+                  <a
+                    href={linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center justify-between gap-4 py-4 text-xs transition-colors"
+                  >
+                    <span className="font-mono uppercase tracking-wider text-[#737373] group-hover:text-[#A3A3A3]">LinkedIn</span>
+                    <span className="flex items-center gap-1.5 font-medium text-white group-hover:text-[#D4D4D4]">
+                      <span>linkedin.com/in/hemantpranjal</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#737373] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
                   </a>
                 </div>
 
-                <div className="flex gap-3">
-                  <a 
-                    href={linkedinUrl} 
-                    target="_blank" 
-                    rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-white/30 transition-colors hover-lift"
-                  >
-                    <BriefcaseBusiness className="w-4 h-4 text-[#FAFAFA]" />
-                    <span>LinkedIn</span>
-                  </a>
-                  <a 
-                    href={githubUrl} 
-                    target="_blank" 
-                    rel="noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-[#0B0B0B] border border-[#262626] text-xs font-medium text-white hover:border-white/30 transition-colors hover-lift"
-                  >
-                    <GitBranch className="w-4 h-4 text-[#FAFAFA]" />
-                    <span>GitHub</span>
-                  </a>
+                <div className="flex items-center gap-2 text-[11px] font-mono text-[#636363]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span>Typically replies within 24 hours &middot; IST (UTC+5:30)</span>
                 </div>
               </div>
-            </div>
 
-            {/* Contact Form */}
-            <div className="lg:col-span-7">
-              <form onSubmit={handleFormSubmit} className="p-6 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-[#A3A3A3]">Name</label>
-                    <input 
-                      type="text" 
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#080808] border border-[#262626] text-xs text-white focus:outline-none focus:border-[#FAFAFA] transition-colors"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-[#A3A3A3]">Email</label>
-                    <input 
-                      type="email" 
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#080808] border border-[#262626] text-xs text-white focus:outline-none focus:border-[#FAFAFA] transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[#A3A3A3]">Message</label>
-                  <textarea 
-                    rows={4}
-                    required
-                    value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#080808] border border-[#262626] text-xs text-white focus:outline-none focus:border-[#FAFAFA] transition-colors resize-none"
-                  />
-                </div>
-
-                <button 
-                  type="submit"
-                  disabled={isSending}
-                  className="w-full py-2.5 rounded-lg btn-accent text-xs font-bold transition-all flex items-center justify-center gap-2"
+              {/* Right Column: Elevated Clean Direct Form (Web3Forms) */}
+              <div className="lg:col-span-7">
+                <form
+                  onSubmit={handleFormSubmit}
+                  className="p-6 sm:p-8 rounded-2xl bg-[#0C0C0C] border border-white/[0.08] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] space-y-5"
                 >
-                  {isSending ? (
-                    <>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <label htmlFor="contact-name" className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#737373]">
+                        Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        placeholder="Your name"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl bg-[#080808] border border-[#222222] text-xs text-white placeholder:text-[#4A4A4A] focus:outline-none focus:border-white/35 focus:bg-[#101010] transition-colors"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <label htmlFor="contact-email" className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#737373]">
+                        Email
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        placeholder="you@company.com"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl bg-[#080808] border border-[#222222] text-xs text-white placeholder:text-[#4A4A4A] focus:outline-none focus:border-white/35 focus:bg-[#101010] transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label htmlFor="contact-message" className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#737373]">
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      required
+                      placeholder="Tell me about the role, project, or idea"
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl bg-[#080808] border border-[#222222] text-xs text-white placeholder:text-[#4A4A4A] focus:outline-none focus:border-white/35 focus:bg-[#101010] transition-colors resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSending}
+                    className="w-full py-3.5 rounded-full btn-accent text-xs font-bold transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                  >
+                    {isSending ? (
                       <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-3.5 h-3.5 text-[#080808]" />
-                      <span>Send Message</span>
-                    </>
+                    ) : (
+                      <>
+                        <span>Send message</span>
+                        <Send className="w-3.5 h-3.5 text-[#080808]" />
+                      </>
+                    )}
+                  </button>
+
+                  {formSent && (
+                    <p role="status" className="text-xs font-mono text-emerald-400">
+                      Message sent successfully. I'll get back to you soon.
+                    </p>
                   )}
-                </button>
-                {formSent && (
-                  <p role="status" className="text-sm text-green-400">
-                    Message sent successfully! I'll get back to you soon.
-                  </p>
-                )}
-                {formError && (
-                  <p role="alert" className="text-sm text-red-400">
-                    {formError}
-                  </p>
-                )}
-              </form>
+                  {formError && (
+                    <p role="alert" className="text-xs font-mono text-red-400">
+                      {formError}
+                    </p>
+                  )}
+                </form>
+              </div>
             </div>
           </div>
         </section>
 
       </main>
 
-      {/* FOOTER */}
-      <footer className="border-t border-[#262626] bg-[#080808] py-8 text-xs text-[#A3A3A3]">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-white">Hemant Pranjal</span>
-            <span>—</span>
-            <span>Bengaluru, India</span>
+      {/* EDITORIAL FOOTER */}
+      <footer className="relative border-t border-[#1A1A1A] bg-[#080808] pt-16 sm:pt-20 pb-8 overflow-hidden">
+        {/* Subtle bottom-up ambient sheen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.05),transparent_70%)]"
+        />
+
+        <div className="relative z-10 max-w-6xl mx-auto px-6">
+          {/* Metadata strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
+            <div className="space-y-2">
+              <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#525252]">// ROLE</div>
+              <div className="font-medium text-white">Full-Stack &amp; AI-ML</div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#525252]">// STATUS</div>
+              <div className="flex items-center gap-2 font-medium text-white">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] animate-pulse" />
+                <span>Open to opportunities</span>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#525252]">// NAVIGATION</div>
+              <a href="#projects" className="inline-flex items-center gap-1 font-medium text-white hover:text-[#A3A3A3] transition-colors">
+                <span>View work</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#525252]">// REGION</div>
+              <div className="font-medium text-white">Bengaluru, India</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Undistorted full-width display wordmark */}
+        <div className="relative z-10 w-full px-4 sm:px-6 mt-14 sm:mt-20">
+          <div aria-hidden="true" className="select-none text-center overflow-hidden">
+            <div className="footer-wordmark font-black uppercase tracking-[-0.045em] leading-[0.86] text-[clamp(2.2rem,9.8vw,9.2rem)] whitespace-nowrap">
+              HEMANT PRANJAL
+            </div>
           </div>
 
-          <div className="flex items-center gap-6">
-            <a href="#about" className="hover:text-white">Top</a>
-            <a href={linkedinUrl} target="_blank" rel="noreferrer" className="hover:text-white">LinkedIn</a>
-            <a href={githubUrl} target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>
-          </div>
-
-          <div className="font-mono text-[11px]">
-            &copy; {currentYear} • Built with React & Tailwind CSS
+          <div className="max-w-6xl mx-auto mt-6 pt-5 border-t border-[#161616] flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-[#636363]">
+            <span>&copy; {currentYear} HEMANT PRANJAL</span>
+            <span>BUILT WITH REACT &middot; TAILWIND CSS</span>
           </div>
         </div>
       </footer>

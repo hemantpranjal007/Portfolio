@@ -164,3 +164,25 @@ html { scroll-padding-top: 90px; }
 .cursor-ring.cursor-ring-active {
   width: 20px; height: 20px;
 }
+
+/* ---- Editorial Contact watermark & Footer wordmark ---- */
+.contact-watermark {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0.2) 85%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0.2) 85%, transparent 100%);
+}
+.footer-wordmark {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D4 45%, #525252 88%, rgba(82, 82, 82, 0.15) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
