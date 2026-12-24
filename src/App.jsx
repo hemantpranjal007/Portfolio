@@ -17,7 +17,6 @@ import CursorDot from './CursorDot';
 import OpeningPreloader from './OpeningPreloader';
 import ProjectPreview from './ProjectPreview';
 import profilePhoto1 from './assets/profile_1.jpg';
-import profilePhoto2 from './assets/profile_2.jpg';
 import profilePhoto3 from './assets/profile_3.jpg';
 import profilePhoto4 from './assets/profile_4.jpg';
 import profilePhoto5 from './assets/profile_5.jpg';
@@ -27,7 +26,7 @@ import fireguard3 from './assets/fireguard_3.jpg';
 import stockroomPreview from './assets/stockroom_preview.jpg';
 import aegisshieldPreview from './assets/aegisshield_preview.jpg';
 
-const profilePhotos = [profilePhoto1, profilePhoto2, profilePhoto3, profilePhoto4, profilePhoto5];
+const profilePhotos = [profilePhoto1, profilePhoto3, profilePhoto4, profilePhoto5];
 
 const currentYear = new Date().getFullYear();
 
