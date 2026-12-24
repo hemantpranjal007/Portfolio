@@ -226,7 +226,10 @@ export default function App() {
   const filteredProjects = (
     activeTab === 'All' ? projects : projects.filter(p => p.category === activeTab)
   ).slice().sort((a, b) => (b.demoUrl ? 1 : 0) - (a.demoUrl ? 1 : 0));
-  const projectCategories = ['All', ...new Set(projects.map(project => project.category))];
+  const projectCategories = [
+    'All',
+    ...new Set(projects.map(project => project.category).filter(category => category !== 'AI & ML')),
+  ];
 
   const skillsData = [
     {
@@ -690,69 +693,111 @@ export default function App() {
 
         {/* SKILLS SECTION */}
         <section id="skills" className="space-y-8">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-bold text-[#737373]">03.</span>
-            <h2 className="text-xl font-bold tracking-tight text-white">Technical Competencies</h2>
-            <div className="h-px bg-linear-to-r from-white/15 to-transparent flex-1 max-w-xs" />
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.24em] text-[#737373]">
+              <span className="w-6 h-px bg-[#525252]" />
+              <span>// TECH STACK</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] text-white leading-tight">
+              Technical <span className="text-[#737373]">Competencies</span>
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillsData.map((group, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-[#0B0B0B] border border-[#262626] space-y-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <Code2 className="w-4 h-4 text-[#FAFAFA]" />
-                  <span>{group.category}</span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {group.skills.map((s, i) => (
-                    <span 
-                      key={i} 
-                      className="px-3 py-1 rounded-lg bg-[#080808] border border-[#262626] text-xs font-mono text-[#D4D4D4] hover:text-white hover:border-[#FAFAFA]/40 transition-colors hover-lift"
-                    >
-                      {s}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {skillsData.map((group, idx) => {
+              const domainNumber = String(idx + 1).padStart(2, '0');
+              return (
+                <div
+                  key={group.category}
+                  className="group p-6 rounded-2xl bg-[#0C0C0C] border border-white/[0.08] hover:border-white/25 transition-all duration-300 spot space-y-5 shadow-[0_16px_40px_-24px_rgba(0,0,0,0.85)]"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#6B6B6B]">
+                      // DOMAIN {domainNumber}
                     </span>
-                  ))}
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#141414] border border-white/10 text-[10px] font-mono text-[#A3A3A3]">
+                      {group.skills.length} skills
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 text-base font-extrabold tracking-tight text-white">
+                    <Code2 className="w-4 h-4 text-[#A3A3A3] group-hover:text-white transition-colors" />
+                    <span>{group.category}</span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((s) => (
+                      <span
+                        key={s}
+                        className="px-3 py-1.5 rounded-lg bg-[#141414] border border-white/[0.07] text-xs font-mono text-[#D4D4D4] hover:text-white hover:border-white/30 transition-colors hover-lift"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
         {/* EXPERIENCE TIMELINE */}
         <section id="experience" className="space-y-8">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-bold text-[#737373]">04.</span>
-            <h2 className="text-xl font-bold tracking-tight text-white">Experience & Milestones</h2>
-            <div className="h-px bg-linear-to-r from-white/15 to-transparent flex-1 max-w-xs" />
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.24em] text-[#737373]">
+              <span className="w-6 h-px bg-[#525252]" />
+              <span>// TRACK RECORD</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] text-white leading-tight">
+              Experience &amp; <span className="text-[#737373]">Milestones</span>
+            </h2>
           </div>
 
-          <div className="divide-y divide-[#1C1C1C] border-t border-b border-[#1C1C1C]">
-            {milestones.map((item, idx) => (
-              <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 py-6 group">
-                {/* Label column */}
-                <div className="sm:col-span-3 flex sm:flex-col items-center sm:items-start justify-between sm:gap-1.5">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#737373] group-hover:text-white transition-colors">{item.label}</span>
-                  <span className="text-[11px] font-mono text-[#525252]">{item.date}</span>
-                </div>
-                {/* Content column */}
-                <div className="sm:col-span-9 space-y-2">
-                  <div className="flex flex-wrap items-baseline gap-x-3">
-                    <span className="font-bold text-sm text-white">{item.role}</span>
-                    <span className="text-[#A3A3A3] text-xs font-medium">@ {item.org}</span>
-                  </div>
-                  <p className="text-xs text-[#A3A3A3] leading-relaxed max-w-2xl">
-                    {item.desc}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {item.tags.map((t) => (
-                      <span key={t} className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono text-[#D4D4D4] hover:border-white/30 hover-lift transition-colors">
-                        {t}
+          <div className="rounded-2xl bg-[#0C0C0C] border border-white/[0.08] divide-y divide-white/[0.07] overflow-hidden shadow-[0_16px_40px_-24px_rgba(0,0,0,0.85)]">
+            {milestones.map((item, idx) => {
+              const entryNumber = String(idx + 1).padStart(2, '0');
+              return (
+                <div
+                  key={`${item.org}-${idx}`}
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 px-6 py-6 group hover:bg-white/[0.02] transition-colors"
+                >
+                  {/* Meta column */}
+                  <div className="sm:col-span-3 flex sm:flex-col items-center sm:items-start justify-between sm:justify-start gap-2.5">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono text-[10px] tracking-[0.2em] text-[#525252]">
+                        // {entryNumber}
                       </span>
-                    ))}
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#141414] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-[#D4D4D4]">
+                        <span className="w-1 h-1 rounded-full bg-white/75" />
+                        <span>{item.label}</span>
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-mono text-[#6B6B6B]">{item.date}</span>
+                  </div>
+
+                  {/* Content column */}
+                  <div className="sm:col-span-9 space-y-2.5">
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                      <span className="font-extrabold text-[15px] tracking-tight text-white">{item.role}</span>
+                      <span className="text-[#8A8A8A] text-xs font-mono">@ {item.org}</span>
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-[#A3A3A3] leading-relaxed max-w-2xl">
+                      {item.desc}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {item.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="px-2.5 py-0.5 rounded-md bg-[#141414] border border-white/[0.07] text-[10px] font-mono text-[#CCCCCC] group-hover:border-white/15 transition-colors"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
